@@ -7,7 +7,7 @@ import math
 import resource
 import sys
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime
 from pathlib import Path
 from time import perf_counter
@@ -88,6 +88,10 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
                           and old != getattr(config, key)]
             if mismatches or tokenizer != data.tokenizer or payload["dataset_sha256"] != data.fingerprint:
                 raise ValueError(f"checkpoint data or training config differs (config keys: {mismatches})")
+            if payload.get("split_fingerprint") is not None and payload["split_fingerprint"] != data.split_fingerprint:
+                raise ValueError("checkpoint split fingerprint differs")
+            if config.test_fraction and payload.get("split_fingerprint") is None:
+                raise ValueError("three-way split resume requires a split fingerprint")
             if config.num_transformer_blocks > previous_depth:
                 log.info("extending depth from %d to %d blocks", previous_depth, config.num_transformer_blocks)
             model.config = config
@@ -101,6 +105,7 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
         effective_config = {**asdict(config), "resolved_device": str(device), "head_dim": config.head_dim,
                             "pytorch_version": str(torch.__version__), "dataset_sha256": data.fingerprint,
                             "actual_train_tokens": data.train_tokens, "actual_val_tokens": data.val_tokens}
+        effective_config.update(actual_test_tokens=data.test_tokens, split_fingerprint=data.split_fingerprint)
         (directory / "config.yaml").write_text(yaml.safe_dump(effective_config, sort_keys=False))
         (directory / "tokenizer.json").write_text(json.dumps({"characters": tokenizer.chars, "unk_id": 0}))
         metrics_file = directory / "metrics.jsonl"
@@ -128,7 +133,13 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
             if not math.isfinite(entry["train_embedding_mse"]) or not math.isfinite(entry["validation_embedding_mse"]):
                 raise FloatingPointError("nonfinite measured embedding error")
             history.append(entry)
-            write_checkpoint(checkpoint, model, config, tokenizer, data.fingerprint, history)
+            write_checkpoint(checkpoint, model, config, tokenizer, data.fingerprint, history,
+                             split_fingerprint=data.split_fingerprint)
+            if config.save_module_checkpoints:
+                stage_dir = directory / "checkpoints"
+                stage_dir.mkdir(exist_ok=True)
+                write_checkpoint(stage_dir / f"module_{len(model.layers):03d}.pt", model, config,
+                                 tokenizer, data.fingerprint, history, split_fingerprint=data.split_fingerprint)
             with metrics_file.open("a") as stream:
                 stream.write(json_record(entry))
             log.info("%s complete | train_mse=%.6f val_mse=%.6f train_acc=%.3f%% val_acc=%.3f%% "
@@ -147,13 +158,14 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
             start = perf_counter()
             log.info("module %d/%d %s starting", index + 1, len(pipeline), name)
             module = model.new_layer(index).to(device)
+            stage_config = replace(config, alternating_iterations=config.iterations_for(name))
             batches = train_cache.fit_batches
             n = train_cache.tokens
             before = module_objective(module, batches, n, config.ridge_lambda)
             if isinstance(module, Attention):
-                gn, wv = fit_attention(module, batches, n, config, name)
+                gn, wv = fit_attention(module, batches, n, stage_config, name)
             else:
-                gn = fit_mlp(module, batches, n, config, name)
+                gn = fit_mlp(module, batches, n, stage_config, name)
                 wv = []
             after = module_objective(module, batches, n, config.ridge_lambda)
             if not math.isfinite(after):
@@ -167,6 +179,7 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
             cg_reports.extend(asdict(report) for report in wv)
             last_gn = gn[-1]["attempts"][-1]
             save_stage({"stage_name": name, "block_index": block, "module_type": kind,
+                        "alternating_iterations": stage_config.alternating_iterations,
                         "parameter_count": sum(w.numel() for w in module.buffers()),
                         "solver_objective_before": before, "solver_objective_after": after,
                         "cg_iteration_count": sum(report["iterations"] for report in cg_reports),
@@ -181,12 +194,28 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
             return None
 
         model_path = directory / "model.pt"
-        write_checkpoint(model_path, model, config, tokenizer, data.fingerprint, history)
+        write_checkpoint(model_path, model, config, tokenizer, data.fingerprint, history,
+                         split_fingerprint=data.split_fingerprint)
         log.info("final model saved: %s", model_path)
         sample = generate(model, tokenizer, "First Citizen:\n", 160)
         (directory / "sample.txt").write_text(sample + "\n")
         from .evaluation import write_curves
         write_curves(history, directory)
+        if data.x_test is not None:
+            # The test cache is first created after fitting every module. It is
+            # never passed to a solver or a stage-selection rule.
+            test_cache = StateCache(data.x_test, data.y_test, model.embedding, config.micro_batch_size,
+                                    device, storage, data.test_tail)
+            for module in model.layers:
+                module.to(device)
+                test_cache.apply(module)
+                module.to("cpu")
+            result = {"tokens": data.test_tokens, "dataset_sha256": data.fingerprint,
+                      "split_fingerprint": data.split_fingerprint, **test_cache.metrics(embedding)}
+            temporary = directory / "test_metrics.tmp"
+            temporary.write_text(json_record(result))
+            temporary.replace(directory / "test_metrics.json")
+            log.info("FINAL TEST metrics=%s", result)
         log.info("TRAINING COMPLETE model=%s", model_path)
         return model_path
 

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 from dataclasses import dataclass, fields
 from pathlib import Path
 
@@ -26,6 +28,9 @@ class Config:
     rope_base: float = 10000
     rmsnorm_eps: float = 1e-6
     alternating_iterations: int = 2
+    module_iterations: dict[str, int] | None = None
+    test_fraction: float = 0.0
+    save_module_checkpoints: bool = False
     ridge_lambda: float = 0.001
     gn_damping: float = 0.01
     gn_max_attempts: int = 3
@@ -43,7 +48,21 @@ class Config:
     def head_dim(self) -> int:
         return self.hidden_dim // self.num_heads
 
+    def iterations_for(self, stage: str) -> int:
+        return (self.module_iterations or {}).get(stage, self.alternating_iterations)
+
     def __post_init__(self) -> None:
+        if not 0 <= self.test_fraction < 0.1:
+            raise ValueError("test_fraction must be in [0, 0.1); training always uses the first 90%")
+        if self.module_iterations is not None:
+            if not isinstance(self.module_iterations, dict):
+                raise ValueError("module_iterations must map stage names to positive integer counts")
+            for stage, count in self.module_iterations.items():
+                match = re.fullmatch(r"block_([1-9][0-9]*)_(attention|mlp)", stage)
+                if stage != "initial_mlp" and (not match or int(match[1]) > self.num_transformer_blocks):
+                    raise ValueError(f"unknown module schedule stage: {stage}")
+                if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+                    raise ValueError("module iteration counts must be positive integers")
         for name in ("train_tokens", "val_tokens", "context_length", "micro_batch_size",
                      "hidden_dim", "num_heads", "mlp_dim", "alternating_iterations",
                      "cg_max_iter", "gn_max_attempts", "gn_line_search_steps",
@@ -76,7 +95,8 @@ def parse_train_args() -> tuple[argparse.Namespace, dict]:
     for field in fields(Config):
         option = "--" + field.name.replace("_", "-")
         default = field.default
-        field_type = float if field.name == "rope_base" else type(default)
+        field_type = (json.loads if field.name == "module_iterations" else
+                      float if field.name == "rope_base" else type(default))
         if isinstance(default, bool):
             parser.add_argument(option, action=argparse.BooleanOptionalAction, default=None)
         else:

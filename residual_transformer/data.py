@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 from dataclasses import dataclass
 from pathlib import Path
@@ -47,6 +48,10 @@ class TokenData:
     fingerprint: str
     train_tail: tuple[Tensor, Tensor] | None = None
     val_tail: tuple[Tensor, Tensor] | None = None
+    x_test: Tensor | None = None
+    y_test: Tensor | None = None
+    test_tail: tuple[Tensor, Tensor] | None = None
+    split_fingerprint: str | None = None
 
     @property
     def train_tokens(self) -> int:
@@ -55,6 +60,10 @@ class TokenData:
     @property
     def val_tokens(self) -> int:
         return self.y_val.numel() + (self.val_tail[1].numel() if self.val_tail else 0)
+
+    @property
+    def test_tokens(self) -> int:
+        return (self.y_test.numel() if self.y_test is not None else 0) + (self.test_tail[1].numel() if self.test_tail else 0)
 
 
 def ensure_corpus(dataset: str, data_dir: Path) -> Path:
@@ -96,7 +105,8 @@ def load_data(config: Config, data_dir: Path) -> TokenData:
     content = ensure_corpus(config.dataset, data_dir).read_bytes()
     text = content.decode("utf-8")
     cut = len(text) * 9 // 10
-    train, val = text[:cut], text[cut:]
+    test_start = int(len(text) * (1 - config.test_fraction)) if config.test_fraction else len(text)
+    train, val, test = text[:cut], text[cut:test_start], text[test_start:]
     tokenizer = CharacterTokenizer.fit(train)
     length = config.context_length
     train_ids, val_ids = tokenizer.encode(train), tokenizer.encode(val)
@@ -107,4 +117,12 @@ def load_data(config: Config, data_dir: Path) -> TokenData:
     else:
         xt, yt = sample_windows(train_ids, length, config.train_tokens // length, config.seed)
         xv, yv = sample_windows(val_ids, length, config.val_tokens // length, config.seed + 1)
-    return TokenData(xt, yt, xv, yv, tokenizer, hashlib.sha256(content).hexdigest(), train_tail, val_tail)
+    test_x = test_y = test_tail = None
+    if config.test_fraction:
+        test_x, test_y, test_tail = full_windows(tokenizer.encode(test), length)
+    split_id = hashlib.sha256(json.dumps({"train_end": cut, "test_start": test_start,
+        "total_characters": len(text), "context_length": length, "full_corpus": config.full_corpus,
+        "seed": config.seed, "train_tokens": config.train_tokens, "val_tokens": config.val_tokens,
+        "corpus_sha256": hashlib.sha256(content).hexdigest()}, sort_keys=True).encode()).hexdigest()
+    return TokenData(xt, yt, xv, yv, tokenizer, hashlib.sha256(content).hexdigest(), train_tail, val_tail,
+                     test_x, test_y, test_tail, split_id)

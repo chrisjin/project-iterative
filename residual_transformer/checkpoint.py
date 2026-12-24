@@ -11,11 +11,12 @@ from .model import ResidualTransformer, stages
 
 
 def write_checkpoint(path: Path, model: ResidualTransformer, config: Config,
-                     tokenizer: CharacterTokenizer, fingerprint: str, history: list[dict]) -> None:
+                     tokenizer: CharacterTokenizer, fingerprint: str, history: list[dict], *,
+                     split_fingerprint: str | None = None) -> None:
     tmp = path.with_suffix(".tmp")
     torch.save({"version": 1, "weights": model.state_dict(), "completed": len(model.layers),
                 "config": asdict(config), "characters": tokenizer.chars, "dataset_sha256": fingerprint,
-                "history": history}, tmp)
+                "split_fingerprint": split_fingerprint, "history": history}, tmp)
     tmp.replace(path)
 
 

@@ -73,6 +73,16 @@ def cache_digest(cache: StateCache) -> str:
     return tensor_digest(tensor for batch in cache.batches() for tensor in batch)
 
 
+def same_identity(left: dict, right: dict) -> bool:
+    """New default config fields must not invalidate older local checkpoints."""
+    left = {key: left[key] for key in right}
+    right = dict(right)
+    for key in ("original_config", "runtime_config"):
+        left[key] = asdict(Config(**left[key]))
+        right[key] = asdict(Config(**right[key]))
+    return left == right
+
+
 def stage_index(model: ResidualTransformer, block: int, kind: str) -> int:
     for index, (_, candidate, module_kind) in enumerate(stages(model.config)):
         if candidate == block and module_kind == kind and index < len(model.layers):
@@ -280,7 +290,7 @@ def run_experiment(checkpoint: Path, directory: Path, data_dir: Path, *, device_
                     "pytorch_version": str(torch.__version__)}
         if metadata_path.exists():
             old = json.loads(metadata_path.read_text())
-            if any(old[key] != value for key, value in identity.items()):
+            if not same_identity(old, identity):
                 raise ValueError("resume identity/config differs from saved experiment")
         else:
             atomic_text(metadata_path, json_record({**identity, "mode": "exact_seed_refit",
@@ -309,7 +319,7 @@ def run_experiment(checkpoint: Path, directory: Path, data_dir: Path, *, device_
             fixed_hashes = [cache_digest(c) for c in (train, val)]
             local = model.new_layer(index).to(device)
             if saved:
-                if saved["identity"] != identity or saved["fixed_cache_sha256"] != fixed_hashes:
+                if not same_identity(saved["identity"], identity) or saved["fixed_cache_sha256"] != fixed_hashes:
                     raise ValueError("checkpoint identity or replayed prefix differs")
                 local.load_state_dict(saved["weights"])
                 torch.set_rng_state(saved["torch_rng_state"])

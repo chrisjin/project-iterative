@@ -98,3 +98,24 @@ tail -f runs/local-solver-convergence/experiment-01/experiment.log
 每个模块保存 `metrics.csv`、`solver_diagnostics.jsonl`、原始参数回放核对和第 2 轮对比。每个模块完成后重建 `summary.md`、`summary.csv` 和 `combined_plots/*.png` 中的八类图表，另外提供相对第 2 轮的 MSE 差值图。运行中的缺失轮次显示为 `—`。诊断包括全量 cosine、训练决定的临时 alpha、实际残差消除、MSE、accuracy、正则化目标、阶段收益、解析驻点梯度、真实 CG 方程残差和平衡前后的函数误差。零输出的未定义指标留空，验证集 rho 保留负值。MSE 按元素平均，同时提供每 token 平方距离。
 
 所有 alpha 都仅用于候选评估，绝不吸收到继续求解的权重或写回原模型。求解、评估和额外诊断分别计时；并行运行时的墙钟时间包含设备争用，不应当作独占设备基准。第二轮与原结果的差异单独保存，不能将数值不一致声称为严格复现。
+
+## 根据局部结果设置 30-block 求解轮数
+
+局部实验完整结束后，以下工作流检查六组的缓存、源文件和第 2 轮权重复现，生成中文分析及原始 2/5/10/20/50 轮对照，再只用原留出区的前半部分选择轮数。候选为五个关键轮次，另加入旧完整留出区 MSE 最好的轮次；缺少相应权重时从最近的原始局部 checkpoint 重放（目前支持 MLP 的非关键轮次）。候选验证 MSE 相差不超过 `1e-8` 时取较少轮数。
+
+Attention 和 MLP 分别对 block 3、15、30 的选定轮数做分段线性插值；block 1–3 使用 block 3 值，四舍五入并限制到 1–50。初始 MLP 保持 2 轮。选择范围有限，尤其 50 轮仍改善时，不能声称已找到最佳计算预算。固定旧前缀上的选择迁移到重新训练模型也只是启发式估计。
+
+```sh
+.venv/bin/python -m experiments.optimized_training \
+  --source-experiment runs/local-solver-convergence/experiment-01-20261224 \
+  --output-dir runs/optimized-30-blocks-20261224 --device mps --prepare-only
+.venv/bin/python -m experiments.optimized_training \
+  --source-experiment runs/local-solver-convergence/experiment-01-20261224 \
+  --output-dir runs/optimized-30-blocks-20261224 --device mps --background
+```
+
+工作流在开始拟合前打印日志路径。中间过程仅写入 `workflow.log`、`selection/validation_scores.csv` 和 `training/train.log`，无需持续监控。没有 `--prepare-only` 时，工作流会自动开始新模型训练、最终测试、生成和图表；重复同一命令从新训练的 checkpoint 恢复，已在运行时不会重复启动。原模型和原实验文件保持只读。
+
+新模型从同一种子初始化，训练遍历前 90% 的全部语料，随后 5% 用于 validation，最后 5% 用于 test。`test_fraction: 0.05` 开启此模式，默认 `0` 保持原来的 90/10 行为。test 不进入求解器或每模块评估，全部模块完成后才计算 `test_metrics.json`。分割独立构造窗口，不跨分割预测，tokenizer 只在 train 上拟合。需要明确：最后 5% 曾被旧局部实验探索性验证使用，因此新 test 不是完全未接触的独立测试集。
+
+逐模块调度由配置 `module_iterations` 指定，例如 `block_1_attention: 50`；缺省的模块使用 `alternating_iterations`。`save_module_checkpoints: true` 将各已提交模块保存在 `checkpoints/module_NNN.pt`。调度、数据划分配置和分割指纹写入 checkpoint；恢复时拒绝不匹配的调度或数据。输出目录另有 `iteration_schedule.csv/json/yaml`、`selected_modules.json`、`verification.json`、`split_manifest.json`、`analysis_zh.md`，全部训练和 test 完成后写入 `final_report.md`、`completed.json`。
