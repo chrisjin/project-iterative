@@ -59,3 +59,16 @@ tail -f runs/tiny-shakespeare/train.log
 ```
 
 训练残差的单调性由模块接受规则保证。衡量泛化时应看验证集的字符预测准确率和 embedding MSE，并在生成样本中观察贪心解码是否落入重复模式。
+
+## 逐层残差的深度实验
+
+全量 30-block 实验完成后，可从同一个 checkpoint 依次续训到 60、120、240 个 block。此实验沿用既有求解器。验证方向和步长只通过冻结模型的前向回放测量。
+
+```sh
+.venv/bin/python scripts/run_depth_study.py runs/full-corpus-depth-scaling --device mps --background
+tail -f runs/full-corpus-depth-scaling/study.log
+```
+
+各里程碑目录包含训练和分析日志、模型、逐模块方向诊断、`fits.json` 和 `depth_scaling.png`。L30 使用原模型及已测方向。若后台进程中断，可用相同命令从已有 checkpoint 继续。L30 的原始模型和方向数据分别位于 `runs/full-corpus-30-blocks/model.pt` 和 `residual_alignment.csv`。
+
+方向拟合按 block 编号分别处理 Attention、MLP 和两个数据划分，在 `[10,L]` 为主、`[5,L]` 和 `[max(10,L/2),L]` 为敏感性区间，使用正余弦在对数空间拟合指数 p。报告保留非正与不可测方向的数量。MSE 使用每个完整 block 后的每 token 误差来拟合非负下限和衰减指数。各区间的下限是经验外推，记录拟合误差和触及约束边界的情况。
