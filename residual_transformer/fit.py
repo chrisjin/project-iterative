@@ -11,7 +11,7 @@ from .config import Config
 from .model import Attention, MLP, Module, squared_relu
 from .solvers.balancing import balance_qk, balance_vo
 from .solvers.conjugate_gradient import CGInfo
-from .solvers.gauss_newton import gn_step, report_cg
+from .solvers.gauss_newton import GNObserver, gn_step, report_cg
 from .solvers.least_squares import ridge
 from .solvers.operators import Batches, ValueOperator, mlp_linearization, qk_linearization, qk_output, replay
 
@@ -73,7 +73,8 @@ def fit_mlp(mlp: MLP, batches: Batches, n: int, cfg: Config, label: str, *,
 
 
 def solve_wv(attn: Attention, batches: Batches, n: int, cfg: Config, label: str, *,
-             diagnostics: bool = False) -> CGInfo:
+             diagnostics: bool = False,
+             update_observer: Callable[[bool, float | None], None] | None = None) -> CGInfo:
     operators = replay(lambda: ((ValueOperator.build(attn, z), r) for z, r in batches()),
                        cfg.cache_operators)
 
@@ -88,20 +89,27 @@ def solve_wv(attn: Attention, batches: Batches, n: int, cfg: Config, label: str,
         rhs.add_(operator.adjoint(r))
     rhs.div_(n)
     candidate, info = report_cg(label, cfg, matvec, rhs, attn.wv, diagnostics=diagnostics)
+    accepted, change_value = False, None
     if info.status in ("converged", "iteration_limit"):
         # Compare the quadratic directly, independent of the CG stopping criterion.
         delta = candidate - attn.wv
         change = ((matvec(attn.wv) - rhs) * delta).sum() + 0.5 * (delta * matvec(delta)).sum()
-        if change.item() <= 0:
+        change_value = change.item()
+        if change_value <= 0:
             attn.wv.copy_(candidate)
+            accepted = True
         else:
             log.warning("%s WV update rejected: quadratic objective did not decrease", label)
+    if update_observer is not None:
+        update_observer(accepted, change_value)
     return info
 
 
 def fit_attention(attn: Attention, batches: Batches, n: int, cfg: Config,
                   label: str, *, observer: Callable[[int, str], None] | None = None,
-                  diagnostics: bool = False) -> tuple[list[dict], list[CGInfo]]:
+                  diagnostics: bool = False, gn_observer: GNObserver | None = None,
+                  wv_observer: Callable[[bool, float | None], None] | None = None,
+                  ) -> tuple[list[dict], list[CGInfo]]:
     gn_reports, wv_reports = [], []
 
     def solve_wo(phase: str) -> None:
@@ -117,7 +125,8 @@ def fit_attention(attn: Attention, batches: Batches, n: int, cfg: Config,
         if observer:
             observer(cycle, "after_WO")
         log.info("%s %s WV ridge via CG", label, phase)
-        wv_reports.append(solve_wv(attn, batches, n, cfg, f"{label} {phase} WV", diagnostics=diagnostics))
+        wv_reports.append(solve_wv(attn, batches, n, cfg, f"{label} {phase} WV",
+                                   diagnostics=diagnostics, update_observer=wv_observer))
         if observer:
             observer(cycle, "after_WV")
         log.info("%s %s WQ/WK Gauss–Newton", label, phase)
@@ -129,7 +138,7 @@ def fit_attention(attn: Attention, batches: Batches, n: int, cfg: Config,
             return data_objective(lambda: ((qk_output(attn, z, trial), r) for z, r in batches()), trial, n)
 
         updated, report = gn_step(point, linearize, objective, n, cfg, f"{label} {phase} WQ/WK",
-                                  diagnostics=diagnostics)
+                                  diagnostics=diagnostics, attempt_observer=gn_observer)
         del linearize
         attn.wq.copy_(updated[0])
         attn.wk.copy_(updated[1])

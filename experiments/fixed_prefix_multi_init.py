@@ -75,14 +75,16 @@ def direction_metrics(dot, output_sse, before):
     }
 
 
-def measure_split(module, split, embedding, *, attempted=None):
+def measure_split(module, split, embedding, *, attempted=None, detail=False):
     """Use production float32 accumulation for decisions and double sums for reporting."""
     raw_total = embedding.new_zeros(3)
     candidate_total = embedding.new_zeros(())
-    directions, candidates = [], []
+    directions, candidates, raw_errors = [], [], []
 
     def raw_stats(context, residual):
         output = context @ module.wo.flatten(0, 1)
+        if detail:
+            raw_errors.append((residual - output).square().sum())
         return torch.stack(((residual * output).sum(), output.square().sum(), residual.square().sum()))
 
     # For training, first select alpha from the complete raw direction.
@@ -120,17 +122,21 @@ def measure_split(module, split, embedding, *, attempted=None):
         "before_sse": before, "candidate_sse": after,
         "actual_candidate_accuracy": correct / split.cache.tokens,
         "candidate_rho": (before - after) / before,
+        **({"output_ratio": math.sqrt(norm / before),
+            "rho_optimal": dot * dot / (before * norm) if norm > 0 else None,
+            "raw_fit_mse": torch.stack(raw_errors).cpu().double().sum().item()
+            / (split.cache.tokens * split.width)} if detail else {}),
     }, attempted, accepted
 
 
-def evaluate(module, train, val, embedding, *, verify=False):
-    train_stats, attempted, accepted = measure_split(module, train, embedding)
+def evaluate(module, train, val, embedding, *, verify=False, detail=False):
+    train_stats, attempted, accepted = measure_split(module, train, embedding, detail=detail)
     if verify:
         production = commit_residual(deepcopy(module), train.cache)
         if (accepted != production["module_accepted"]
                 or (attempted if accepted else 0.0) != production["optimal_alpha"]):
             raise RuntimeError("evaluation alpha or acceptance differs from production commit")
-    val_stats, _, _ = measure_split(module, val, embedding, attempted=attempted)
+    val_stats, _, _ = measure_split(module, val, embedding, attempted=attempted, detail=detail)
     results = {"alpha_attempted": attempted, "alpha_applied": attempted if accepted else 0.0,
                "accepted": accepted}
     for name, stats, split in (("train", train_stats, train), ("val", val_stats, val)):
@@ -140,6 +146,9 @@ def evaluate(module, train, val, embedding, *, verify=False):
                         f"{name}_c": stats["c"], f"{name}_alpha_star": stats["alpha_star"],
                         f"{name}_rho": stats["candidate_rho"] if accepted else 0.0,
                         f"{name}_candidate_rho": stats["candidate_rho"]})
+        if detail:
+            results.update({f"{name}_{key}": stats[key]
+                            for key in ("output_ratio", "rho_optimal", "raw_fit_mse")})
     return results
 
 

@@ -130,3 +130,14 @@ tail -f runs/fixed-prefix-multi-init/experiment-02-20261224/experiment.log
 ```
 
 每轮保留未吸收 alpha 的种子权重和指标，可用同一命令加 `--resume` 从最后已保存的轮次继续。被拒绝的原始候选输出另外保存。日志和 CSV 路径在启动前打印，全部候选完成后自动生成中文报告、汇总和五张图。默认配置从原模型读取，实验目录的配置记录输入指纹及实际种子。小规模检查可另设 `--output-dir`，并使用 `--seed-count`、`--iterations` 和 `--max-windows`。
+
+## Attention 局部求解退化诊断
+
+实验三只读实验二的产物和原始模型。阶段 A 分析全部 20 条历史轨迹。阶段 C 在 MPS 上重建并验证固定前缀和六个基准轨迹。阶段 D 在复现检查通过后用相同初始权重依次运行其余三个 Ridge 组。每轮参数单独原子保存，四组完成后自动复评训练收益最高的 checkpoint，并输出中文报告和图表。
+
+```sh
+.venv/bin/python -m experiments.attention_degradation --background
+.venv/bin/python -m experiments.attention_degradation --background --resume
+```
+
+默认输出为 `runs/attention-degradation-diagnosis/experiment-03-20261224/`，其中 `experiment.log`、各 CSV 和 `checkpoints/` 随实验更新。`--original-only` 只执行阶段 A，无需 MPS。`--smoke-windows 4 --output-dir <独立目录>` 在少数窗口上验证诊断和对照流程。`--stop-after <轮数>` 在保存指定数量的新回合后退出，可用相同配置加 `--resume` 验证恢复。

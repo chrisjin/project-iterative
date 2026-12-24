@@ -14,6 +14,7 @@ from .conjugate_gradient import CGInfo, Operator, cg
 
 log = logging.getLogger(__name__)
 Linearization = tuple[Tensor, Operator, Operator]  # residual, JVP, VJP
+GNObserver = Callable[[dict, Tensor, Operator], None]
 
 
 def report_cg(label: str, cfg: Config, operator: Operator, rhs: Tensor,
@@ -42,7 +43,8 @@ def report_cg(label: str, cfg: Config, operator: Operator, rhs: Tensor,
 
 def gn_step(theta: Tensor, linearize: Callable[[], Iterable[Linearization]],
             data_objective: Callable[[Tensor], float], n: int, cfg: Config,
-            label: str, *, diagnostics: bool = False) -> tuple[Tensor, dict]:
+            label: str, *, diagnostics: bool = False,
+            attempt_observer: GNObserver | None = None) -> tuple[Tensor, dict]:
     """One local step, with a fixed linearization through all CG iterations/retries."""
     penalty, damping = cfg.ridge_lambda, cfg.gn_damping
     base_sse = theta.new_zeros(())
@@ -56,25 +58,35 @@ def gn_step(theta: Tensor, linearize: Callable[[], Iterable[Linearization]],
         raise FloatingPointError(f"{label} has a nonfinite starting objective")
 
     attempts = []
+
+    def data_curvature(v: Tensor) -> Tensor:
+        total = torch.zeros_like(v)
+        for _, jvp, vjp in linearize():
+            total.add_(vjp(jvp(v)))
+        return total.div_(n)
+
     for _ in range(cfg.gn_max_attempts):
         def matvec(v: Tensor) -> Tensor:
-            total = torch.zeros_like(v)
-            for _, jvp, vjp in linearize():
-                total.add_(vjp(jvp(v)))
-            return total.div_(n).add_(v, alpha=penalty + damping)
+            return data_curvature(v).add_(v, alpha=penalty + damping)
 
         log.info("%s GN objective=%.8g damping=%.3g", label, before, damping)
         delta, info = report_cg(label, cfg, matvec, rhs, diagnostics=diagnostics)
         entry = {"damping": damping, **asdict(info), "step_size": None}
         attempts.append(entry)
+        trials = []
         if info.status in ("converged", "iteration_limit") and info.iterations:
             for i in range(cfg.gn_line_search_steps):
                 eta = 0.5 ** i
                 trial = theta + eta * delta
                 after = data_objective(trial) + penalty / 2 * trial.square().sum().item()
+                if attempt_observer is not None:
+                    trials.append((eta, after))
                 if math.isfinite(after) and after < before:
                     entry["step_size"] = eta
                     log.info("%s GN accepted eta=%g objective %.8g -> %.8g", label, eta, before, after)
+                    if attempt_observer is not None:
+                        attempt_observer({**entry, "before": before, "after": after, "trials": trials},
+                                         delta, data_curvature)
                     report = {"accepted": True, "before": before, "after": after, "attempts": attempts}
                     if diagnostics:
                         report.update(gradient_norm=torch.linalg.vector_norm(rhs).item(),
@@ -85,7 +97,10 @@ def gn_step(theta: Tensor, linearize: Callable[[], Iterable[Linearization]],
                                       line_search_step=eta, num_retries=len(attempts) - 1)
                     return trial, report
                 log.info("%s GN line search eta=%g rejected objective=%.8g", label, eta, after)
-        elif info.status == "converged":
+        if attempt_observer is not None:
+            attempt_observer({**entry, "before": before, "after": before, "trials": trials},
+                             delta, data_curvature)
+        if info.status == "converged" and not info.iterations:
             break  # stationary under the CG tolerance
         damping *= 10
     log.warning("%s GN kept original parameters after %d attempt(s)", label, len(attempts))
