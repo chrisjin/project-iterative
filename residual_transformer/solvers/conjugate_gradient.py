@@ -16,6 +16,11 @@ class CGInfo:
     iterations: int
     relative_residual: float
     status: str
+    initial_residual_norm: float | None = None
+    final_residual_norm: float | None = None
+    rhs_norm: float | None = None
+    recursive_relative_residual: float | None = None
+    diagnostics_seconds: float = 0.0
 
 
 def cg(operator: Operator, rhs: Tensor, *, max_iter: int, rtol: float,

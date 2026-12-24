@@ -72,3 +72,29 @@ tail -f runs/full-corpus-depth-scaling/study.log
 各里程碑目录包含训练和分析日志、模型、逐模块方向诊断、`fits.json` 和 `depth_scaling.png`。L30 使用原模型及已测方向。若后台进程中断，可用相同命令从已有 checkpoint 继续。L30 的原始模型和方向数据分别位于 `runs/full-corpus-30-blocks/model.pt` 和 `residual_alignment.csv`。
 
 方向拟合按 block 编号分别处理 Attention、MLP 和两个数据划分，在 `[10,L]` 为主、`[5,L]` 和 `[max(10,L/2),L]` 为敏感性区间，使用正余弦在对数空间拟合指数 p。报告保留非正与不可测方向的数量。MSE 使用每个完整 block 后的每 token 误差来拟合非负下限和衰减指数。各区间的下限是经验外推，记录拟合误差和触及约束边界的情况。
+
+## 固定深度的局部求解器收敛实验
+
+从原始 30-block checkpoint 回放冻结前缀，分别重新拟合 B03、B15、B30 的 Attention 和 MLP。初始化使用原来的逐模块种子，数据、宽度、CG、岭正则化、GN 和平衡操作保持原样。每个模块从第 0 轮连续计算到第 50 轮，唯一实验变量是交替求解轮数。输入隐藏状态和目标残差始终固定，MLP 前缀始终使用原始 Attention。原实现的 damping 在每次 GN 调用时重置，重试时乘 10；实验保留此规则。
+
+```sh
+.venv/bin/python scripts/start_local_convergence.py runs/local-solver-convergence/experiment-01 \
+  --checkpoint runs/full-corpus-30-blocks/model.pt --device mps \
+  --max-alternating-iterations 50
+tail -f runs/local-solver-convergence/experiment-01/experiment.log
+```
+
+当前已有训练可以继续运行，两个进程并行使用 MPS 时会降低速度。新实验只读原 checkpoint，结果写入独立目录。也可以直接运行 `-m experiments.local_solver_convergence --output-dir <新目录>`；默认设备为 CPU，严格比较原始 MPS 结果时应显式指定 `--device mps`。可用 `--blocks`、`--modules` 选择子集。
+
+中断后用相同参数加 `--resume`。每轮原子保存未吸收 alpha 的参数、GN 状态策略、随机数状态、原 checkpoint 和数据标识；第 2、5、10、20、50 轮另存。恢复时检查数据和前缀指纹、配置、设备及 PyTorch 版本，然后从最后完整提交的一轮继续。
+
+```sh
+.venv/bin/python scripts/start_local_convergence.py runs/local-solver-convergence/experiment-01 \
+  --checkpoint runs/full-corpus-30-blocks/model.pt --device mps \
+  --max-alternating-iterations 50 --resume
+.venv/bin/python -m experiments.analyze_local_convergence runs/local-solver-convergence/experiment-01
+```
+
+每个模块保存 `metrics.csv`、`solver_diagnostics.jsonl`、原始参数回放核对和第 2 轮对比。每个模块完成后重建 `summary.md`、`summary.csv` 和 `combined_plots/*.png` 中的八类图表，另外提供相对第 2 轮的 MSE 差值图。运行中的缺失轮次显示为 `—`。诊断包括全量 cosine、训练决定的临时 alpha、实际残差消除、MSE、accuracy、正则化目标、阶段收益、解析驻点梯度、真实 CG 方程残差和平衡前后的函数误差。零输出的未定义指标留空，验证集 rho 保留负值。MSE 按元素平均，同时提供每 token 平方距离。
+
+所有 alpha 都仅用于候选评估，绝不吸收到继续求解的权重或写回原模型。求解、评估和额外诊断分别计时；并行运行时的墙钟时间包含设备争用，不应当作独占设备基准。第二轮与原结果的差异单独保存，不能将数值不一致声称为严格复现。

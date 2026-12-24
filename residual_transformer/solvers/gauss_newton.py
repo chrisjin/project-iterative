@@ -3,7 +3,8 @@ from __future__ import annotations
 import logging
 import math
 from collections.abc import Callable, Iterable
-from dataclasses import asdict
+from dataclasses import asdict, replace
+from time import perf_counter
 
 import torch
 from torch import Tensor
@@ -16,13 +17,24 @@ Linearization = tuple[Tensor, Operator, Operator]  # residual, JVP, VJP
 
 
 def report_cg(label: str, cfg: Config, operator: Operator, rhs: Tensor,
-              x0: Tensor | None = None) -> tuple[Tensor, CGInfo]:
+              x0: Tensor | None = None, *, diagnostics: bool = False) -> tuple[Tensor, CGInfo]:
     def progress(iteration: int, relative: float) -> None:
         if iteration == 1 or iteration % cfg.cg_log_every == 0:
             log.info("%s CG %d/%d relative_residual=%.3e", label, iteration, cfg.cg_max_iter, relative)
 
     solution, info = cg(operator, rhs, max_iter=cfg.cg_max_iter, rtol=cfg.cg_relative_tolerance,
                         x0=x0, progress=progress)
+    if diagnostics:
+        start = perf_counter()
+        initial = rhs if x0 is None else rhs - operator(x0)
+        final = rhs - operator(solution)
+        rhs_norm = torch.linalg.vector_norm(rhs).item()
+        final_norm = torch.linalg.vector_norm(final).item()
+        info = replace(info, initial_residual_norm=torch.linalg.vector_norm(initial).item(),
+                       final_residual_norm=final_norm, rhs_norm=rhs_norm,
+                       recursive_relative_residual=info.relative_residual,
+                       relative_residual=final_norm / max(rhs_norm, 1e-30),
+                       diagnostics_seconds=perf_counter() - start)
     log.info("%s CG finished status=%s iterations=%d relative_residual=%.3e",
              label, info.status, info.iterations, info.relative_residual)
     return solution, info
@@ -30,7 +42,7 @@ def report_cg(label: str, cfg: Config, operator: Operator, rhs: Tensor,
 
 def gn_step(theta: Tensor, linearize: Callable[[], Iterable[Linearization]],
             data_objective: Callable[[Tensor], float], n: int, cfg: Config,
-            label: str) -> tuple[Tensor, dict]:
+            label: str, *, diagnostics: bool = False) -> tuple[Tensor, dict]:
     """One local step, with a fixed linearization through all CG iterations/retries."""
     penalty, damping = cfg.ridge_lambda, cfg.gn_damping
     base_sse = theta.new_zeros(())
@@ -52,7 +64,7 @@ def gn_step(theta: Tensor, linearize: Callable[[], Iterable[Linearization]],
             return total.div_(n).add_(v, alpha=penalty + damping)
 
         log.info("%s GN objective=%.8g damping=%.3g", label, before, damping)
-        delta, info = report_cg(label, cfg, matvec, rhs)
+        delta, info = report_cg(label, cfg, matvec, rhs, diagnostics=diagnostics)
         entry = {"damping": damping, **asdict(info), "step_size": None}
         attempts.append(entry)
         if info.status in ("converged", "iteration_limit") and info.iterations:
@@ -63,10 +75,23 @@ def gn_step(theta: Tensor, linearize: Callable[[], Iterable[Linearization]],
                 if math.isfinite(after) and after < before:
                     entry["step_size"] = eta
                     log.info("%s GN accepted eta=%g objective %.8g -> %.8g", label, eta, before, after)
-                    return trial, {"accepted": True, "before": before, "after": after, "attempts": attempts}
+                    report = {"accepted": True, "before": before, "after": after, "attempts": attempts}
+                    if diagnostics:
+                        report.update(gradient_norm=torch.linalg.vector_norm(rhs).item(),
+                                      update_norm=torch.linalg.vector_norm(eta * delta).item(),
+                                      relative_update_norm=(torch.linalg.vector_norm(eta * delta).item()
+                                                            / max(torch.linalg.vector_norm(theta).item(), 1e-30)),
+                                      damping_before=cfg.gn_damping, damping_after=damping,
+                                      line_search_step=eta, num_retries=len(attempts) - 1)
+                    return trial, report
                 log.info("%s GN line search eta=%g rejected objective=%.8g", label, eta, after)
         elif info.status == "converged":
             break  # stationary under the CG tolerance
         damping *= 10
     log.warning("%s GN kept original parameters after %d attempt(s)", label, len(attempts))
-    return theta, {"accepted": False, "before": before, "after": before, "attempts": attempts}
+    report = {"accepted": False, "before": before, "after": before, "attempts": attempts}
+    if diagnostics:
+        report.update(gradient_norm=torch.linalg.vector_norm(rhs).item(), update_norm=0.0,
+                      relative_update_norm=0.0, damping_before=cfg.gn_damping,
+                      damping_after=damping, line_search_step=0.0, num_retries=len(attempts) - 1)
+    return theta, report

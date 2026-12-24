@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 
 import torch
 from torch import Tensor
@@ -31,7 +32,9 @@ def module_objective(module: Module, batches: Batches, n: int, penalty: float) -
     return data + penalty / 2 * norms
 
 
-def fit_mlp(mlp: MLP, batches: Batches, n: int, cfg: Config, label: str) -> list[dict]:
+def fit_mlp(mlp: MLP, batches: Batches, n: int, cfg: Config, label: str, *,
+            observer: Callable[[int, str], None] | None = None,
+            diagnostics: bool = False) -> list[dict]:
     reports = []
 
     def solve_w2(phase: str) -> None:
@@ -40,8 +43,12 @@ def fit_mlp(mlp: MLP, batches: Batches, n: int, cfg: Config, label: str) -> list
                            cfg.ridge_lambda))
 
     for cycle in range(1, cfg.alternating_iterations + 1):
+        if observer:
+            observer(cycle, "before")
         phase = f"alternation {cycle}/{cfg.alternating_iterations}"
         solve_w2(phase)
+        if observer:
+            observer(cycle, "after_W2")
         log.info("%s %s W1 Gauss–Newton", label, phase)
         point = mlp.w1.clone()
         linearize = replay(lambda: (mlp_linearization(mlp, z, r, point) for z, r in batches()),
@@ -52,15 +59,21 @@ def fit_mlp(mlp: MLP, batches: Batches, n: int, cfg: Config, label: str) -> list
                 lambda: ((squared_relu(mlp.normalized(z) @ trial) @ mlp.w2, r) for z, r in batches()),
                 trial, n)
 
-        updated, report = gn_step(point, linearize, objective, n, cfg, f"{label} {phase} W1")
+        updated, report = gn_step(point, linearize, objective, n, cfg, f"{label} {phase} W1",
+                                  diagnostics=diagnostics)
         del linearize
         mlp.w1.copy_(updated)
         reports.append(report)
+        if observer:
+            observer(cycle, "after_W1")
         solve_w2(f"{phase} final")
+        if observer:
+            observer(cycle, "after_final_W2")
     return reports
 
 
-def solve_wv(attn: Attention, batches: Batches, n: int, cfg: Config, label: str) -> CGInfo:
+def solve_wv(attn: Attention, batches: Batches, n: int, cfg: Config, label: str, *,
+             diagnostics: bool = False) -> CGInfo:
     operators = replay(lambda: ((ValueOperator.build(attn, z), r) for z, r in batches()),
                        cfg.cache_operators)
 
@@ -74,7 +87,7 @@ def solve_wv(attn: Attention, batches: Batches, n: int, cfg: Config, label: str)
     for operator, r in operators():
         rhs.add_(operator.adjoint(r))
     rhs.div_(n)
-    candidate, info = report_cg(label, cfg, matvec, rhs, attn.wv)
+    candidate, info = report_cg(label, cfg, matvec, rhs, attn.wv, diagnostics=diagnostics)
     if info.status in ("converged", "iteration_limit"):
         # Compare the quadratic directly, independent of the CG stopping criterion.
         delta = candidate - attn.wv
@@ -87,7 +100,8 @@ def solve_wv(attn: Attention, batches: Batches, n: int, cfg: Config, label: str)
 
 
 def fit_attention(attn: Attention, batches: Batches, n: int, cfg: Config,
-                  label: str) -> tuple[list[dict], list[CGInfo]]:
+                  label: str, *, observer: Callable[[int, str], None] | None = None,
+                  diagnostics: bool = False) -> tuple[list[dict], list[CGInfo]]:
     gn_reports, wv_reports = [], []
 
     def solve_wo(phase: str) -> None:
@@ -96,10 +110,16 @@ def fit_attention(attn: Attention, batches: Batches, n: int, cfg: Config,
         attn.wo.copy_(weights.reshape_as(attn.wo))
 
     for cycle in range(1, cfg.alternating_iterations + 1):
+        if observer:
+            observer(cycle, "before")
         phase = f"alternation {cycle}/{cfg.alternating_iterations}"
         solve_wo(phase)
+        if observer:
+            observer(cycle, "after_WO")
         log.info("%s %s WV ridge via CG", label, phase)
-        wv_reports.append(solve_wv(attn, batches, n, cfg, f"{label} {phase} WV"))
+        wv_reports.append(solve_wv(attn, batches, n, cfg, f"{label} {phase} WV", diagnostics=diagnostics))
+        if observer:
+            observer(cycle, "after_WV")
         log.info("%s %s WQ/WK Gauss–Newton", label, phase)
         point = torch.stack((attn.wq, attn.wk))
         linearize = replay(lambda: (qk_linearization(attn, z, r, point) for z, r in batches()),
@@ -108,15 +128,24 @@ def fit_attention(attn: Attention, batches: Batches, n: int, cfg: Config,
         def objective(trial: Tensor) -> float:
             return data_objective(lambda: ((qk_output(attn, z, trial), r) for z, r in batches()), trial, n)
 
-        updated, report = gn_step(point, linearize, objective, n, cfg, f"{label} {phase} WQ/WK")
+        updated, report = gn_step(point, linearize, objective, n, cfg, f"{label} {phase} WQ/WK",
+                                  diagnostics=diagnostics)
         del linearize
         attn.wq.copy_(updated[0])
         attn.wk.copy_(updated[1])
         gn_reports.append(report)
+        if observer:
+            observer(cycle, "after_QK")
         log.info("%s %s balancing QK and VO", label, phase)
         balance_qk(attn.wq, attn.wk)
+        if observer:
+            observer(cycle, "after_QK_balancing")
         balance_vo(attn.wv, attn.wo)
+        if observer:
+            observer(cycle, "after_balancing")
         solve_wo(f"{phase} final")
+        if observer:
+            observer(cycle, "after_final_WO")
     return gn_reports, wv_reports
 
 
