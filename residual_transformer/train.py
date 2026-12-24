@@ -80,19 +80,27 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
         data = load_data(config, data_dir)
         if resume is not None:
             model, tokenizer, payload = load_checkpoint(resume)
-            mismatches = [key for key, old in payload["config"].items()
-                          if key not in RUNTIME_OVERRIDES and old != getattr(config, key)]
+            previous_depth = model.config.num_transformer_blocks
+            if config.num_transformer_blocks < previous_depth:
+                raise ValueError(f"resume cannot reduce depth below {previous_depth} blocks")
+            mismatches = [key for key, old in asdict(model.config).items()
+                          if key != "num_transformer_blocks" and key not in RUNTIME_OVERRIDES
+                          and old != getattr(config, key)]
             if mismatches or tokenizer != data.tokenizer or payload["dataset_sha256"] != data.fingerprint:
                 raise ValueError(f"checkpoint data or training config differs (config keys: {mismatches})")
+            if config.num_transformer_blocks > previous_depth:
+                log.info("extending depth from %d to %d blocks", previous_depth, config.num_transformer_blocks)
+            model.config = config
             history = payload["history"]
         else:
             tokenizer = data.tokenizer
             model = ResidualTransformer(config, tokenizer.size)
             history = []
-        log.info("data vocab=%d train_tokens=%d validation_tokens=%d batch=%d",
-                 tokenizer.size, data.y_train.numel(), data.y_val.numel(), config.micro_batch_size)
+        log.info("data vocab=%d train_tokens=%d validation_tokens=%d batch=%d full_corpus=%s",
+                 tokenizer.size, data.train_tokens, data.val_tokens, config.micro_batch_size, config.full_corpus)
         effective_config = {**asdict(config), "resolved_device": str(device), "head_dim": config.head_dim,
-                            "pytorch_version": str(torch.__version__), "dataset_sha256": data.fingerprint}
+                            "pytorch_version": str(torch.__version__), "dataset_sha256": data.fingerprint,
+                            "actual_train_tokens": data.train_tokens, "actual_val_tokens": data.val_tokens}
         (directory / "config.yaml").write_text(yaml.safe_dump(effective_config, sort_keys=False))
         (directory / "tokenizer.json").write_text(json.dumps({"characters": tokenizer.chars, "unk_id": 0}))
         metrics_file = directory / "metrics.jsonl"
@@ -102,9 +110,9 @@ def train(config: Config, directory: Path, data_dir: Path, *, resume: Path | Non
 
         embedding = model.embedding.to(device)
         train_cache = StateCache(data.x_train, data.y_train, model.embedding, config.micro_batch_size,
-                                 device, storage)
+                                 device, storage, data.train_tail)
         val_cache = StateCache(data.x_val, data.y_val, model.embedding, config.micro_batch_size,
-                               device, storage)
+                               device, storage, data.val_tail)
         if resume is not None:
             log.info("replaying %d frozen module(s) from %s", len(model.layers), resume)
             for module in model.layers:

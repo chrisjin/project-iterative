@@ -48,4 +48,14 @@ tail -f runs/tiny-shakespeare/train.log
 
 运行 `.venv/bin/python -m residual_transformer.train --help` 可查看超参数。默认隐藏状态缓存在 CPU，当前算子的中间结果缓存加速 CG。需要降低 GPU 内存时可加 `--no-cache-operators`，按 micro-batch 重算。MPS 上小型 Gram 系统和逐头薄 QR/SVD 在 CPU float64 上执行，日志会注明这些操作。验证集只用于评估。
 
+使用 `--full-corpus` 可覆盖各自划分内的所有下一字符目标。窗口之间共享一个输入字符来保留边界预测，最后的短窗口单独计算。每个划分的第一个字符没有前文。默认的抽样模式仍可用于 smoke test。
+
+```sh
+.venv/bin/python scripts/start_training.py runs/full-corpus-3-blocks \
+  --config configs/tiny_shakespeare.yaml --full-corpus --micro-batch-size 64 --state-cache device --device mps
+# 3-block 模型保存后续训。
+.venv/bin/python scripts/start_training.py runs/full-corpus-30-blocks \
+  --resume runs/full-corpus-3-blocks/checkpoint.pt --num-transformer-blocks 30
+```
+
 训练残差的单调性由模块接受规则保证。衡量泛化时应看验证集的字符预测准确率和 embedding MSE，并在生成样本中观察贪心解码是否落入重复模式。

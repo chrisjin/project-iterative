@@ -15,6 +15,7 @@ class Config:
     tokenizer: str = "character"
     train_tokens: int = 32768
     val_tokens: int = 4096
+    full_corpus: bool = False
     context_length: int = 64
     micro_batch_size: int = 8
     hidden_dim: int = 64
@@ -51,7 +52,7 @@ class Config:
                 raise ValueError(f"{name} must be positive")
         if self.hidden_dim % (2 * self.num_heads):
             raise ValueError("hidden_dim must be divisible by twice num_heads for paired RoPE")
-        if any(n % self.context_length for n in (self.train_tokens, self.val_tokens)):
+        if not self.full_corpus and any(n % self.context_length for n in (self.train_tokens, self.val_tokens)):
             raise ValueError("train_tokens and val_tokens must be multiples of context_length")
         if self.num_transformer_blocks < 0 or not (self.num_transformer_blocks or self.initial_mlp):
             raise ValueError("configure at least one residual module")

@@ -45,6 +45,16 @@ class TokenData:
     y_val: Tensor
     tokenizer: CharacterTokenizer
     fingerprint: str
+    train_tail: tuple[Tensor, Tensor] | None = None
+    val_tail: tuple[Tensor, Tensor] | None = None
+
+    @property
+    def train_tokens(self) -> int:
+        return self.y_train.numel() + (self.train_tail[1].numel() if self.train_tail else 0)
+
+    @property
+    def val_tokens(self) -> int:
+        return self.y_val.numel() + (self.val_tail[1].numel() if self.val_tail else 0)
 
 
 def ensure_corpus(dataset: str, data_dir: Path) -> Path:
@@ -71,6 +81,17 @@ def sample_windows(ids: Tensor, length: int, count: int, seed: int) -> tuple[Ten
     return windows[:, :-1].contiguous(), windows[:, 1:].contiguous()
 
 
+def full_windows(ids: Tensor, length: int) -> tuple[Tensor, Tensor, tuple[Tensor, Tensor] | None]:
+    """Predict each character after the first exactly once, including the short last window."""
+    if ids.numel() < 2:
+        raise ValueError("each corpus split must contain at least two characters")
+    end = (ids.numel() - 1) // length * length
+    x = ids[:end].reshape(-1, length)
+    y = ids[1:end + 1].reshape(-1, length)
+    tail = (ids[end:-1].unsqueeze(0), ids[end + 1:].unsqueeze(0)) if end < len(ids) - 1 else None
+    return x, y, tail
+
+
 def load_data(config: Config, data_dir: Path) -> TokenData:
     content = ensure_corpus(config.dataset, data_dir).read_bytes()
     text = content.decode("utf-8")
@@ -78,6 +99,12 @@ def load_data(config: Config, data_dir: Path) -> TokenData:
     train, val = text[:cut], text[cut:]
     tokenizer = CharacterTokenizer.fit(train)
     length = config.context_length
-    xt, yt = sample_windows(tokenizer.encode(train), length, config.train_tokens // length, config.seed)
-    xv, yv = sample_windows(tokenizer.encode(val), length, config.val_tokens // length, config.seed + 1)
-    return TokenData(xt, yt, xv, yv, tokenizer, hashlib.sha256(content).hexdigest())
+    train_ids, val_ids = tokenizer.encode(train), tokenizer.encode(val)
+    train_tail = val_tail = None
+    if config.full_corpus:
+        xt, yt, train_tail = full_windows(train_ids, length)
+        xv, yv, val_tail = full_windows(val_ids, length)
+    else:
+        xt, yt = sample_windows(train_ids, length, config.train_tokens // length, config.seed)
+        xv, yv = sample_windows(val_ids, length, config.val_tokens // length, config.seed + 1)
+    return TokenData(xt, yt, xv, yv, tokenizer, hashlib.sha256(content).hexdigest(), train_tail, val_tail)

@@ -139,9 +139,8 @@ def commit_residual(module: Module, cache: StateCache) -> dict:
     projection.mul_(alpha)
     # Compute the residual after the same rounded addition used at inference.
     after_sum = projection.new_zeros(())
-    for sl in cache.indices():
-        z = cache.z[sl].to(cache.device)
-        target = cache.target[sl].to(cache.device)
+    for hidden, target, _ in cache.batches():
+        z, target = hidden.to(cache.device), target.to(cache.device)
         after_sum.add_((target - (z + module(z))).square().sum())
     after = after_sum.item()
     accepted = after < before

@@ -33,6 +33,38 @@ def test_training_data_split_unknown_and_fixed_windows(little_run):
     torch.testing.assert_close(data.x_train, load_data(cfg, data_dir).x_train)
 
 
+def test_full_corpus_scores_each_split_position_once_and_extends(little_run, tmp_path):
+    cfg, data_dir = little_run
+    cfg = replace(cfg, full_corpus=True)
+    text = (data_dir / "tiny_shakespeare.txt").read_text()
+    cut = len(text) * 9 // 10
+    data = load_data(cfg, data_dir)
+    assert data.train_tokens == cut - 1 and data.val_tokens == len(text) - cut - 1
+    assert data.train_tail is not None and data.val_tail is not None
+    for corpus, x, y, tail in [(text[:cut], data.x_train, data.y_train, data.train_tail),
+                               (text[cut:], data.x_val, data.y_val, data.val_tail)]:
+        ids = data.tokenizer.encode(corpus)
+        torch.testing.assert_close(torch.cat([x.flatten(), tail[0].flatten()]), ids[:-1])
+        torch.testing.assert_close(torch.cat([y.flatten(), tail[1].flatten()]), ids[1:])
+
+    source = train(cfg, tmp_path / "source", data_dir)
+    deeper = train(replace(cfg, num_transformer_blocks=2), tmp_path / "extended", data_dir, resume=source)
+    original, _, old = load_checkpoint(source)
+    model, _, new = load_checkpoint(deeper)
+    assert model.config.full_corpus and len(model.layers) == 5
+    assert new["history"][:4] == old["history"]
+    assert new["history"][-1]["train_embedding_mse"] < old["history"][-1]["train_embedding_mse"]
+    for name, tensor in original.state_dict().items():
+        torch.testing.assert_close(model.state_dict()[name], tensor, rtol=0, atol=0)
+
+    with torch.inference_mode():
+        ids = data.y_val.flatten()
+        correct = (model.decode(model(data.x_val)).flatten() == ids).sum().item()
+        tail_x, tail_y = data.val_tail
+        correct += (model.decode(model(tail_x)) == tail_y).sum().item()
+    assert new["history"][-1]["validation_next_token_accuracy"] == correct / data.val_tokens
+
+
 def test_checkpoint_inference_and_resume(little_run, tmp_path):
     cfg, data_dir = little_run
     run1, run2 = tmp_path / "resumed", tmp_path / "continuous"
