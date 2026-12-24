@@ -1,0 +1,51 @@
+# Layerwise Residual Fitting Transformer
+
+这个实验逐个拟合并冻结初始 MLP、因果 RoPE Attention 和每个 block 的 MLP。所有模块都针对同一批固定序列的当前 embedding 残差进行拟合。模块的输出投影由岭回归求解，WV 使用矩阵无关的 CG，QK 和 W1 使用解析 JVP/VJP 与带阻尼的 Gauss–Newton。最终通过固定 embedding 表的点积进行最近邻解码。
+
+## 安装和验证
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest -q
+```
+
+macOS 14 上的 requirements 选择 PyTorch 2.14 或更早的兼容版本。CUDA 机器应先安装支持该 GPU 的 PyTorch CUDA wheel，再安装其余依赖。默认设备优先级为 CUDA、MPS、CPU。可用 `--device mps` 或 `--device cuda` 要求指定后端。Tiny Shakespeare 在首次训练时下载到 `data/`，也可以将语料预先放在 `data/tiny_shakespeare.txt`。
+
+```sh
+.venv/bin/python -m residual_transformer.train --device mps \
+  --run-dir runs/smoke --context-length 16 --train-tokens 512 --val-tokens 128 \
+  --hidden-dim 16 --num-heads 4 --mlp-dim 64 --cg-max-iter 8
+```
+
+## 后台训练
+
+```sh
+.venv/bin/python scripts/start_training.py runs/tiny-shakespeare \
+  --config configs/tiny_shakespeare.yaml --device auto
+tail -f runs/tiny-shakespeare/train.log
+```
+
+日志每次进入岭回归、CG、Gauss–Newton 或参数平衡时输出进度。CG 默认在第 1 步及每 5 步打印相对残差，结束时记录停止原因。线搜索输出接受或拒绝状态。每完成一个残差模块，打印 train/validation embedding MSE、next-token accuracy、validation top-5、alpha 和实际残差降低比例。
+
+`metrics.jsonl` 保留每阶段结构化指标和各次 CG/GN 的诊断。Embedding MSE 是每 token 平均的平方距离，`*_embedding_mse_per_scalar` 再除以隐藏维度。日志中 accuracy 是百分数，JSONL 使用 0 到 1 的比例。内存指标包含进程峰值 RSS，CUDA 上还记录分配峰值，MPS 上记录阶段结束时的驱动分配量。
+
+训练完成后，目录里包含 `model.pt`、`tokenizer.json`、`config.yaml`、`sample.txt` 及三张 PNG 曲线图。模型文件包含权重、词表、实验配置和指标历史，可独立加载。
+
+```sh
+.venv/bin/python -m residual_transformer.generate runs/tiny-shakespeare/model.pt \
+  --prompt 'First Citizen:' --tokens 160
+```
+
+## 恢复训练
+
+`checkpoint.pt` 在每个阶段成功后原子替换。中断时从最后提交的模块恢复，当前模块会重新计算。恢复时使用 checkpoint 的训练配置和语料指纹，可覆盖设备、micro-batch 大小与缓存设置。
+
+```sh
+.venv/bin/python scripts/start_training.py runs/tiny-shakespeare \
+  --resume runs/tiny-shakespeare/checkpoint.pt --device mps
+```
+
+运行 `.venv/bin/python -m residual_transformer.train --help` 可查看超参数。默认隐藏状态缓存在 CPU，当前算子的中间结果缓存加速 CG。需要降低 GPU 内存时可加 `--no-cache-operators`，按 micro-batch 重算。MPS 上小型 Gram 系统和逐头薄 QR/SVD 在 CPU float64 上执行，日志会注明这些操作。验证集只用于评估。
+
+训练残差的单调性由模块接受规则保证。衡量泛化时应看验证集的字符预测准确率和 embedding MSE，并在生成样本中观察贪心解码是否落入重复模式。

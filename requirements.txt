@@ -1,0 +1,5 @@
+torch>=2.7,<2.15; sys_platform == "darwin"
+torch>=2.7; sys_platform != "darwin"
+PyYAML>=6
+matplotlib>=3.9
+pytest>=8
