@@ -119,3 +119,14 @@ Attention 和 MLP 分别对 block 3、15、30 的选定轮数做分段线性插�
 新模型从同一种子初始化，训练遍历前 90% 的全部语料，随后 5% 用于 validation，最后 5% 用于 test。`test_fraction: 0.05` 开启此模式，默认 `0` 保持原来的 90/10 行为。test 不进入求解器或每模块评估，全部模块完成后才计算 `test_metrics.json`。分割独立构造窗口，不跨分割预测，tokenizer 只在 train 上拟合。需要明确：最后 5% 曾被旧局部实验探索性验证使用，因此新 test 不是完全未接触的独立测试集。
 
 逐模块调度由配置 `module_iterations` 指定，例如 `block_1_attention: 50`；缺省的模块使用 `alternating_iterations`。`save_module_checkpoints: true` 将各已提交模块保存在 `checkpoints/module_NNN.pt`。调度、数据划分配置和分割指纹写入 checkpoint；恢复时拒绝不匹配的调度或数据。输出目录另有 `iteration_schedule.csv/json/yaml`、`selected_modules.json`、`verification.json`、`split_manifest.json`、`analysis_zh.md`，全部训练和 test 完成后写入 `final_report.md`、`completed.json`。
+
+## 固定 Block 10 前缀的 Attention 多随机初始化
+
+实验二读取原 30-block 模型，冻结初始 MLP 和前 10 个完整 Block。每个种子从独立的 Attention 初始化开始，连续完成 50 轮求解。所有种子共享完整训练集的固定输入和残差。验证复用训练集决定的步长。MPS 上各候选依次执行。
+
+```sh
+.venv/bin/python -m experiments.fixed_prefix_multi_init --background
+tail -f runs/fixed-prefix-multi-init/experiment-02-20261224/experiment.log
+```
+
+每轮保留未吸收 alpha 的种子权重和指标，可用同一命令加 `--resume` 从最后已保存的轮次继续。被拒绝的原始候选输出另外保存。日志和 CSV 路径在启动前打印，全部候选完成后自动生成中文报告、汇总和五张图。默认配置从原模型读取，实验目录的配置记录输入指纹及实际种子。小规模检查可另设 `--output-dir`，并使用 `--seed-count`、`--iterations` 和 `--max-windows`。

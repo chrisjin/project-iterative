@@ -101,12 +101,12 @@ def full_windows(ids: Tensor, length: int) -> tuple[Tensor, Tensor, tuple[Tensor
     return x, y, tail
 
 
-def load_data(config: Config, data_dir: Path) -> TokenData:
+def load_data(config: Config, data_dir: Path, *, include_test: bool = True) -> TokenData:
     content = ensure_corpus(config.dataset, data_dir).read_bytes()
     text = content.decode("utf-8")
     cut = len(text) * 9 // 10
     test_start = int(len(text) * (1 - config.test_fraction)) if config.test_fraction else len(text)
-    train, val, test = text[:cut], text[cut:test_start], text[test_start:]
+    train, val = text[:cut], text[cut:test_start]
     tokenizer = CharacterTokenizer.fit(train)
     length = config.context_length
     train_ids, val_ids = tokenizer.encode(train), tokenizer.encode(val)
@@ -118,8 +118,8 @@ def load_data(config: Config, data_dir: Path) -> TokenData:
         xt, yt = sample_windows(train_ids, length, config.train_tokens // length, config.seed)
         xv, yv = sample_windows(val_ids, length, config.val_tokens // length, config.seed + 1)
     test_x = test_y = test_tail = None
-    if config.test_fraction:
-        test_x, test_y, test_tail = full_windows(tokenizer.encode(test), length)
+    if include_test and config.test_fraction:
+        test_x, test_y, test_tail = full_windows(tokenizer.encode(text[test_start:]), length)
     split_id = hashlib.sha256(json.dumps({"train_end": cut, "test_start": test_start,
         "total_characters": len(text), "context_length": length, "full_corpus": config.full_corpus,
         "seed": config.seed, "train_tokens": config.train_tokens, "val_tokens": config.val_tokens,
