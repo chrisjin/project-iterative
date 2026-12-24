@@ -133,7 +133,7 @@ tail -f runs/fixed-prefix-multi-init/experiment-02-20261224/experiment.log
 
 ## Attention 局部求解退化诊断
 
-实验三只读实验二的产物和原始模型。阶段 A 分析全部 20 条历史轨迹。阶段 C 在 MPS 上重建并验证固定前缀和六个基准轨迹。阶段 D 在复现检查通过后用相同初始权重依次运行其余三个 Ridge 组。每轮参数单独原子保存，四组完成后自动复评训练收益最高的 checkpoint，并输出中文报告和图表。
+实验三只读实验二的产物和原始模型。阶段 A 分析全部 20 条历史轨迹。阶段 C 在 MPS 上沿用实验二的 PyTorch inference mode，重建并验证固定前缀和六条基准轨迹。阶段 D 在复现检查通过后用相同初始权重依次运行其余三个 Ridge 组。每轮参数单独原子保存，四组完成后自动复评训练收益最高的 checkpoint，并输出中文报告和图表。
 
 ```sh
 .venv/bin/python -m experiments.attention_degradation --background

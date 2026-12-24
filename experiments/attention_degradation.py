@@ -335,6 +335,10 @@ def run_trial(output, identity, group, seed, init, base, splits, embedding, samp
                    {"metrics": [metric], "substeps": trace.rows, "attention": stats,
                     "curvature": trace.attempts, "weights": weights, "failure": error,
                     "verification": verification, "initial_sha256": init["sha256"]}, identity)
+        if verification is not None and i in REPLAY_ROUNDS:
+            log.info("%s replay differences train_rho=%.3g val_rho=%.3g CG/GN differences=%s",
+                     label, verification["absolute_deltas"]["train_rho"],
+                     verification["absolute_deltas"]["val_rho"], verification["state_differences"])
         if group == "A" and not smoke and (error or (
                 verification is not None and not (verification["passed"]
                                                   and verification.get("final", {"passed": True})["passed"]))):
@@ -378,6 +382,7 @@ def inputs_manifest(original, seeds, model):
     return {str(path): sha256(path) for path in paths}
 
 
+@torch.inference_mode()
 def run(args):
     from .analyze_attention_degradation import complete_analysis, stage_a
 
@@ -406,6 +411,7 @@ def run(args):
                   "inputs_sha256": source_files, "solver_code_sha256": {p.name: sha256(p) for p in code_files},
                   "solver_config": asdict(base), "seeds": list(seeds), "ridge_groups": RIDGES, "rounds": rounds,
                   "device": str(device), "pytorch_version": str(torch.__version__), "data_dir": str(args.data_dir),
+                  "torch_inference_mode": torch.is_inference_mode_enabled(),
                   "train_tokens": train.cache.tokens, "val_tokens": val.cache.tokens, "test_used": False,
                   "fixed_prefix_sha256": hashes, "dataset_sha256": original["dataset_sha256"],
                   "split_fingerprint": original["split_fingerprint"], "smoke_windows": args.smoke_windows,
@@ -446,6 +452,9 @@ def run(args):
                     verify_replays(output, original, seeds, initial_hashes, hashes, False)
                     raise
                 if stop_after[0] == 0:
+                    if group == "A":
+                        verify_replays(output, original, seeds, initial_hashes, hashes,
+                                       args.smoke_windows is not None)
                     log.info("Stopped at the requested checkpoint boundary")
                     return
             if group == "A":
