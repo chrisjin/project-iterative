@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import math
+from statistics import median
 from pathlib import Path
 
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -57,7 +58,7 @@ def analyze(directory: Path) -> None:
             indexed = {int(r["iteration"]): r for r in rows}
             contents.append([name, *(format_number(indexed.get(i, {}).get(key)) for i in MILESTONES)])
         summary += [f"## Table {title}", "", table(["Module", *(f"Iter {i}" for i in MILESTONES)], contents), ""]
-    benefit_rows, solver_rows, best_rows, comparability_rows = [], [], [], []
+    benefit_rows, solver_rows, best_rows, comparability_rows, cg_group_rows = [], [], [], [], []
     flat = []
     for name, rows in modules.items():
         indexed = {int(r["iteration"]): r for r in rows}
@@ -70,6 +71,14 @@ def analyze(directory: Path) -> None:
         reports = [json.loads(line) for line in (directory / name / "solver_diagnostics.jsonl").read_text().splitlines()]
         cg = [c for report in reports for c in report["cg"]]
         gn = [g for report in reports for g in report["gn"]]
+        for group in sorted({c["group"] for c in cg}):
+            entries = [c for c in cg if c["group"] == group]
+            cg_group_rows.append([name, group, str(len(entries)),
+                format_number(sum(c["cg_converged"] for c in entries) / len(entries)),
+                format_number(sum(c["cg_reached_max_iter"] for c in entries) / len(entries)),
+                str(sum(c["cg_breakdown"] for c in entries)),
+                format_number(median(c["relative_residual"] for c in entries)),
+                format_number(entries[-1]["relative_residual"])])
         cg_rate = sum(c["cg_converged"] for c in cg) / len(cg) if cg else None
         gn_rate = sum(g["accepted"] for g in gn) / len(gn) if gn else None
         final_gradient = next((row.get("stationarity_gradient_norm") for row in reversed(rows)
@@ -97,6 +106,8 @@ def analyze(directory: Path) -> None:
                 "CG convergence uses the freshly evaluated equation residual divided by the RHS norm. "
                 "The original recursive stopping status is also retained. GN objectives in the detailed log "
                 "regularize the active parameter group; phase and iteration objectives regularize all module weights.", "",
+                "## CG convergence by parameter group", "",
+                table(["Module", "Group", "Solves", "Converged fraction", "Iteration-limit fraction", "Breakdowns", "Median true relative residual", "Last true relative residual"], cg_group_rows), "",
                 "## Best observed iteration (diagnostics only)", "",
                 table(["Module", "Train MSE", "Validation MSE", "Validation accuracy", "Validation rho"], best_rows), "",
                 "## Iteration 2 minus original checkpoint", "",
