@@ -141,3 +141,16 @@ tail -f runs/fixed-prefix-multi-init/experiment-02-20261224/experiment.log
 ```
 
 默认输出为 `runs/attention-degradation-diagnosis/experiment-03-20261224/`，其中 `experiment.log`、各 CSV 和 `checkpoints/` 随实验更新。`--original-only` 只执行阶段 A，无需 MPS。`--smoke-windows 4 --output-dir <独立目录>` 在少数窗口上验证诊断和对照流程。`--stop-after <轮数>` 在保存指定数量的新回合后退出，可用相同配置加 `--resume` 验证恢复。
+
+### 实验五 · 缩小残差更新步长
+
+从实验四 C 组的 Block 15 MLP checkpoint 开始。A 复放实验四 C 组，随后在同一组 MPS 进程中按 D、B、C、E、F 的顺序逐模块求解。程序核对训练前参数、原训练和验证窗口，以及 Block 16 的两条原步长轨迹。原接受判断在训练集上完成，倍率只在提交时写入输出投影。
+
+```sh
+.venv/bin/python -m experiments.residual_shrinkage --background
+.venv/bin/python -m experiments.residual_shrinkage --background --resume
+```
+
+启动时会打印所选目录和日志路径。用 `tail -f <输出目录>/experiment.log` 查看求解步骤，读取 `progress.json` 查看当前轮次和耗时预估。默认目录使用运行日期，已有同配置运行会复用。设置 `--output-dir` 可指定独立目录。每个完整交替轮次和模块提交均有原子 checkpoint，恢复命令沿用相同配置。模型可以用原生成命令加载。独立前向复核通过后自动导出 CSV、图表、`summary.json` 和 `analysis_zh.md`。
+
+MPS 小窗口检查可用 `--smoke-windows 4 --output-dir <独立目录>`。附加 `--stop-after 5` 会在 D 的 Block 16 MLP 首轮持久化后退出，以相同配置去掉停止参数并加 `--resume` 可复核续跑。
