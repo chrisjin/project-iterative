@@ -75,7 +75,9 @@ class Config:
             raise ValueError("train_tokens and val_tokens must be multiples of context_length")
         if self.num_transformer_blocks < 0 or not (self.num_transformer_blocks or self.initial_mlp):
             raise ValueError("configure at least one residual module")
-        for name in ("ridge_lambda", "gn_damping", "rope_base", "rmsnorm_eps", "cg_relative_tolerance"):
+        if not 0 <= self.ridge_lambda < float("inf"):
+            raise ValueError("ridge_lambda must be finite and nonnegative")
+        for name in ("gn_damping", "rope_base", "rmsnorm_eps", "cg_relative_tolerance"):
             if not 0 < getattr(self, name) < float("inf"):
                 raise ValueError(f"{name} must be finite and positive")
         if self.dtype != "float32" or self.tokenizer != "character":
