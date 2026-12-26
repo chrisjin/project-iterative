@@ -1,0 +1,153 @@
+source_dir: runs/ridge-depth-scaling/experiment-04-20261224
+source_model: runs/ridge-depth-scaling/experiment-04-20261224/group_C/model.pt
+source_model_sha256: 9319f7a4220aea6526b50aaf2fb4337ae96aa089b54d8ca6c22126bb62cc05f7
+source_prefix_checkpoint: runs/ridge-depth-scaling/experiment-04-20261224/group_C/checkpoints/module_031.pt
+source_prefix_checkpoint_sha256: 249907f3f95c988be9885590897735d4061106dc8a6421e60611c8a26f6af80f
+data_dir: data
+historical_corpus_sha256: 86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed
+train_val_bytes_sha256: a78026c650cfce090274de977d73034fb6d9582773d5b0bf47546a623334f445
+historical_split_sha256: 5255561481862fdc8dbc8e2a3dc897f6ebd2313be96c51dfa74bb788e28010a4
+tokenizer_characters: "\n !$&',-.3:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+torch: 2.14.1
+config:
+  seed: 42
+  dataset: tiny_shakespeare
+  tokenizer: character
+  train_tokens: 32768
+  val_tokens: 4096
+  full_corpus: true
+  context_length: 64
+  micro_batch_size: 64
+  hidden_dim: 64
+  num_heads: 4
+  mlp_dim: 256
+  initial_mlp: true
+  num_transformer_blocks: 30
+  rope_base: 10000
+  rmsnorm_eps: 1.0e-06
+  alternating_iterations: 2
+  module_iterations:
+    block_1_attention: 50
+    block_1_mlp: 50
+    block_2_attention: 50
+    block_2_mlp: 50
+    block_3_attention: 50
+    block_3_mlp: 50
+    block_4_attention: 50
+    block_4_mlp: 50
+    block_5_attention: 50
+    block_5_mlp: 50
+    block_6_attention: 50
+    block_6_mlp: 50
+    block_7_attention: 50
+    block_7_mlp: 50
+    block_8_attention: 50
+    block_8_mlp: 50
+    block_9_attention: 50
+    block_9_mlp: 50
+    block_10_attention: 50
+    block_10_mlp: 50
+    block_11_attention: 50
+    block_11_mlp: 50
+    block_12_attention: 50
+    block_12_mlp: 50
+    block_13_attention: 50
+    block_13_mlp: 50
+    block_14_attention: 50
+    block_14_mlp: 50
+    block_15_attention: 50
+    block_15_mlp: 50
+    block_16_attention: 50
+    block_16_mlp: 50
+    block_17_attention: 50
+    block_17_mlp: 50
+    block_18_attention: 50
+    block_18_mlp: 50
+    block_19_attention: 50
+    block_19_mlp: 50
+    block_20_attention: 50
+    block_20_mlp: 50
+    block_21_attention: 50
+    block_21_mlp: 50
+    block_22_attention: 50
+    block_22_mlp: 50
+    block_23_attention: 50
+    block_23_mlp: 49
+    block_24_attention: 50
+    block_24_mlp: 49
+    block_25_attention: 50
+    block_25_mlp: 49
+    block_26_attention: 50
+    block_26_mlp: 49
+    block_27_attention: 50
+    block_27_mlp: 49
+    block_28_attention: 50
+    block_28_mlp: 49
+    block_29_attention: 50
+    block_29_mlp: 49
+    block_30_attention: 50
+    block_30_mlp: 49
+  test_fraction: 0.05
+  save_module_checkpoints: true
+  ridge_lambda: 1.0e-05
+  gn_damping: 0.01
+  gn_max_attempts: 3
+  gn_line_search_steps: 8
+  cg_max_iter: 20
+  cg_relative_tolerance: 0.0001
+  dtype: float32
+  device: mps
+  cache_operators: true
+  state_cache: device
+  cg_log_every: 5
+  cpu_threads: 4
+multipliers:
+  A:
+    attention: 1.0
+    mlp: 1.0
+  D:
+    attention: 0.25
+    mlp: 0.5
+  B:
+    attention: 0.5
+    mlp: 1.0
+  C:
+    attention: 0.25
+    mlp: 1.0
+  E:
+    attention: 0.5
+    mlp: 0.5
+  F:
+    attention: 0.25
+    mlp: 0.25
+train_tokens: 1003853
+val_tokens: 55769
+test_tokens_read: 0
+init_method: verified_experiment_04_C
+smoke_windows: null
+prefix_historical_solver_seconds: 9241.732721337117
+device: mps
+code_commit: e811f1345bea83b30c82102e65d1d7289e340760
+code_sha256:
+  experiments/residual_shrinkage.py: 4ec711e90d0ea72fdcc15fd6e959daf27ccfddc802516e95f52a4b1acbcc1fcd
+  experiments/residual_shrinkage_metrics.py: 141539799db54151bb726472462154351eda9daf5cc5924b8af1fa7c71272bff
+  experiments/analyze_residual_shrinkage.py: 83096f4339602b82e157ef5b21387fb3ae528c90ed7685f18e613efd4ca6b7fd
+  experiments/ridge_depth.py: c8b4b1c6564b1f91f671c0a82d2499a3fc4fb9d568d0a80c41a0fc19706b50ad
+  residual_transformer/fit.py: bcd1bfb2e537ab7a6303902ae34da89788908d4b351d2e8327bc484de82559f5
+  residual_transformer/config.py: db38cd1912ebbf6905dc01e32a3f0ab4008640f804a31a1e5821463f072f284a
+  residual_transformer/checkpoint.py: cdc2f42e392f8ed35b3cde3e538af3d716966bb2e42bd2b33bd57d46db4c729c
+  residual_transformer/generate.py: 40b4c2cee8331edecfd36cc749a023efc0dbe92a82edad5e48d91462948784ac
+  residual_transformer/evaluation.py: 240e940117f86fc0c68b7b06558fb8acc474cb75a5717cd0fcb8d5f062048df1
+  residual_transformer/cache.py: 682a6d73ad055740bba13062cedaa289fd8bcc1e4ccd97a569a3d26932920f20
+  residual_transformer/__init__.py: 9530eea80f8adcbe6bcc22b5f833d266ca387e8bdea22057cce2f5c0daecb4f5
+  residual_transformer/model.py: c943fbe9cc04ca9e35dbace9f62fd3a20c58f902fa17443c23db4e792d00a3ac
+  residual_transformer/depth_study.py: 4dd6511be1df5fa5ad2f1e6d8eebe48e00d58d03dac0cfb3462ced57979e60b7
+  residual_transformer/train.py: 3e555f3e375c0058582cb02493da498b1c6c347e5e6a2cd27f24ffe2d4aa3aef
+  residual_transformer/data.py: a97514e8941dffe579b9789fa4e81f4d7ad9a4435d022d6d7ec5322bce1e8f40
+  residual_transformer/solvers/conjugate_gradient.py: 4c4ac53be1d8b904bc663a8cc4e0ade2a34bb8e373e604fde9cde30e3d498477
+  residual_transformer/solvers/gauss_newton.py: eba0a28299d937bb86f7585fb293ee60d3c85f1d2955addda5b1e000afe499ba
+  residual_transformer/solvers/balancing.py: ffbbaa463700871042d9834e07857b19bc9810cfb9bb823653cf9b120e8cfd82
+  residual_transformer/solvers/least_squares.py: 15fcf0c1043af6e0ec1b59544bfa2915249a2a287d57e2a948238e6c57449d48
+  residual_transformer/solvers/__init__.py: 65a53381a76aa3629ff76094e4df235e99ee4434cdc5c5d11b699a433a57a319
+  residual_transformer/solvers/operators.py: 143eea1e30f240447de892b623869cc54d17c07e9aa829f9d55df708b51af175
+identity: 6ace015ca7e57e712e6c2b2daa42115b472bcfba4e8ea7e02af8fb3ee94731f4
