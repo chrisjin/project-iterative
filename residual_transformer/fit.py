@@ -39,8 +39,11 @@ def fit_mlp(mlp: MLP, batches: Batches, n: int, cfg: Config, label: str, *,
 
     def solve_w2(phase: str) -> None:
         log.info("%s %s W2 ridge", label, phase)
-        mlp.w2.copy_(ridge(((squared_relu(mlp.normalized(z) @ mlp.w1), r) for z, r in batches()),
-                           cfg.ridge_lambda))
+
+        def features():
+            return ((squared_relu(mlp.normalized(z) @ mlp.w1), r) for z, r in batches())
+
+        mlp.w2.copy_(ridge(features(), cfg.ridge_lambda, retry_batches=features))
 
     for cycle in range(1, cfg.alternating_iterations + 1):
         if observer:
@@ -114,7 +117,11 @@ def fit_attention(attn: Attention, batches: Batches, n: int, cfg: Config,
 
     def solve_wo(phase: str) -> None:
         log.info("%s %s WO ridge", label, phase)
-        weights = ridge(((attn.context(z), r) for z, r in batches()), cfg.ridge_lambda)
+
+        def features():
+            return ((attn.context(z), r) for z, r in batches())
+
+        weights = ridge(features(), cfg.ridge_lambda, retry_batches=features)
         attn.wo.copy_(weights.reshape_as(attn.wo))
 
     for cycle in range(1, cfg.alternating_iterations + 1):

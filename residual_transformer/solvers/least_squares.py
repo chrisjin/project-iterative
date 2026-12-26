@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 
 import torch
 from torch import Tensor
@@ -9,7 +9,8 @@ from torch import Tensor
 log = logging.getLogger(__name__)
 
 
-def ridge(batches: Iterable[tuple[Tensor, Tensor]], penalty: float) -> Tensor:
+def ridge(batches: Iterable[tuple[Tensor, Tensor]], penalty: float, *,
+          retry_batches: Callable[[], Iterable[tuple[Tensor, Tensor]]] | None = None) -> Tensor:
     """Accumulate C.T C and C.T R, then solve with ridge N * penalty."""
     gram = cross = None
     n = 0
@@ -43,7 +44,14 @@ def ridge(batches: Iterable[tuple[Tensor, Tensor]], penalty: float) -> Tensor:
             log.warning("ridge: primary solve failed: %s", error)
         log.info("ridge: retrying Gram system on CPU float64")
     # Older MPS runtimes can corrupt copies that change device and dtype in one call.
-    result = solve(gram.cpu().double(), cross.cpu().double()).to(dtype).to(device)
-    if not torch.isfinite(result).all().item():
+    try:
+        result = solve(gram.cpu().double(), cross.cpu().double()).to(dtype).to(device)
+        if torch.isfinite(result).all().item():
+            return result
         raise FloatingPointError("ridge solution is nonfinite")
-    return result
+    except (RuntimeError, FloatingPointError):
+        if retry_batches is None:
+            raise
+        log.warning("ridge: rebuilding the Gram system on CPU float64 after failed factorization")
+        precise = ((features.cpu().double(), target.cpu().double()) for features, target in retry_batches())
+        return ridge(precise, penalty).to(dtype).to(device)
