@@ -232,12 +232,19 @@ def report(summary: dict, config: dict) -> str:
     best_cb = summary["best_C_minus_B_pp"]
     best_dc = summary["best_D_minus_C_pp"]
     same_direction = np.sign(best_cb) == np.sign(primary["change_pp"])
+    end_vs_best = {
+        group: (info["final"]["validation"]["accuracy"] - info["best"]["validation"]["accuracy"]) * 100
+        for group, info in summary["groups"].items()
+    }
     lines += ["", "## 判读", "",
               f"- **C − B。** 固定共享 E，在同一 AdamW 预算下，交叉熵使最终准确率变化 "
               f"{primary['change_pp']:+.4f} 个百分点。各取最佳轮时差值为 {best_cb:+.4f} 个百分点，"
-              f"与最终轮的方向{'一致' if same_direction else '不同'}。最佳轮由验证集选出，仅作探索性参考。",
+              f"与最终轮的方向{'一致' if same_direction else '不同'}。从各自峰值到终点，"
+              f"B 和 C 分别变化 {end_vs_best['B']:+.4f} 和 {end_vs_best['C']:+.4f} 个百分点。"
+              "最佳轮由验证集选出，仅作探索性参考。",
               f"- **D − C。** 允许共享 E 训练后，最终准确率变化 {secondary['change_pp']:+.4f} 个百分点，"
-              f"各取最佳轮时变化 {best_dc:+.4f} 个百分点。该变化同时包含输入表示和输出分类向量的更新。",
+              f"各取最佳轮时变化 {best_dc:+.4f} 个百分点。D 从峰值到终点变化 {end_vs_best['D']:+.4f} 个百分点。"
+              "该变化同时包含输入表示和输出分类向量的更新。",
               f"- **B − A。** B 的最终准确率变化 {b_a:+.4f} 个百分点。历史对照的优化器、冻结方式、"
               "更新尺度和训练预算均有差异，历史差值只作描述性参考。"]
     if primary["ci95_low_pp"] > 0:
@@ -275,6 +282,8 @@ def report(summary: dict, config: dict) -> str:
         observation = ""
         if final >= start or end_val <= g["initial"]["validation"]["accuracy"]:
             observation = " 静态训练目标或验证准确率未较初始改善，终点应结合收敛限制解读。"
+        elif final < g["best"]["train"][field] and end_vs_best[group] < 0:
+            observation = " 最佳轮之后，静态训练目标继续下降，验证准确率回落。"
         lines.append(f"- {group} 的静态训练目标从 {start:.5f} 变为 {final:.5f}。"
                      f"验证复制率从 warmup 结束的 {warmup_copy:.2%} 变为 {copy_rate:.2%}，"
                      f"裁剪前梯度范数的轮均值从首轮 {g['first_grad']:.4f} 变为末轮 {g['last_grad']:.4f}，"
@@ -282,6 +291,10 @@ def report(summary: dict, config: dict) -> str:
                      f"{recent_change:+.3f} 个百分点。"
                      f"训练更新吞吐 {g['tokens_per_second']:,.0f} 目标/秒。{observation}")
     difference = summary["groups"]["D"]["final"]["validation"]["copy_rate"] - summary["groups"]["C"]["final"]["validation"]["copy_rate"]
+    mostly_clipped = [group for group in GROUPS if summary["groups"][group]["clip_fraction"] >= .99]
+    if mostly_clipped:
+        lines.append(f"- {'、'.join(mostly_clipped)} 有至少 99% 的更新触发裁剪，"
+                     "这些组送入 AdamW 的梯度范数大多受共同阈值约束。")
     runtime = config["runtime"]
     lines += ["", f"D 相比 C 的最终复制率变化 {difference * 100:+.2f} 个百分点。"
               "复制率、梯度和曲线用于描述共同出现的训练现象。D 对当前 E 的 MSE 随目标表移动，单独呈现。",
