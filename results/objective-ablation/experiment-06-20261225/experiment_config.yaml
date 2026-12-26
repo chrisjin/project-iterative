@@ -1,0 +1,142 @@
+schema: 1
+groups:
+  B: MSE fixed E
+  C: CE fixed E
+  D: CE trainable E
+budget:
+  epochs: 30
+  batch: 64
+  warmup: 300
+  peak_lr: 0.0003
+  end_lr: 3.0e-05
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-08
+  decay: 0.01
+  clip: 1.0
+  shuffle_seed: 42
+  checkpoint_steps: 250
+micro_batch_windows: 64
+steps_per_epoch: 246
+steps_per_group: 7380
+targets_per_group: 30115590
+float_dtype: float32
+tau: 8.0
+seed: 42
+residual_multiplier: 1.0
+architecture:
+  context_length: 64
+  hidden_dim: 64
+  num_heads: 4
+  head_dim: 16
+  mlp_dim: 256
+  initial_mlp: true
+  num_transformer_blocks: 30
+  rope_base: 10000
+  rmsnorm_eps: 1.0e-06
+  full_corpus: true
+  test_fraction: 0.05
+runtime:
+  device: mps
+  float32: true
+  hardware: Apple M3 Pro
+  platform: macOS-14.4-arm64-arm-64bit-Mach-O
+  torch: 2.14.1
+  numpy: 2.5.5
+  deterministic_algorithms: false
+  cudnn_deterministic: false
+  matmul_float32_precision: highest
+  torch_cpu_threads: 4
+  mps_fallback: null
+  mps_fast_math: null
+data:
+  path: /Users/shikaijin/Desktop/Game/project-iterative/data/tiny_shakespeare.txt
+  sha256: 86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed
+  bytes: 1115394
+  encoding: UTF-8 strict
+  line_endings: LF
+  lf_count: 40000
+  characters: 1115394
+  train_characters: 1003854
+  val_characters: 55770
+  split_sha256: 5255561481862fdc8dbc8e2a3dc897f6ebd2313be96c51dfa74bb788e28010a4
+  include_test: false
+  tokenizer_characters: "\n !$&',-.3:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  vocabulary: 66
+  train_targets: 1003853
+  val_targets: 55769
+  train_full_windows: 15685
+  val_full_windows: 871
+  train_tail_targets: 13
+  val_tail_targets: 25
+  train_target_sha256: 415750c950fd7f97ecbad8acb102fc248bd177f8a8e6cd30e84ff50da284c306
+  val_target_sha256: 571c8d39d95ceb5f95611289bb91930a4fa9c4356c64fa7d58814e0157030f2f
+history_source:
+  reference_commit: affb38817c5f435a72bb49b16dbed6fd68f3002d
+  local_commit: affb38817c5f435a72bb49b16dbed6fd68f3002d
+  reference_file_differences: ''
+  sources:
+    residual_transformer/model.py:
+      location: /Users/shikaijin/Desktop/Game/project-iterative/residual_transformer/model.py
+      sha256: c943fbe9cc04ca9e35dbace9f62fd3a20c58f902fa17443c23db4e792d00a3ac
+    residual_transformer/data.py:
+      location: /Users/shikaijin/Desktop/Game/project-iterative/residual_transformer/data.py
+      sha256: a97514e8941dffe579b9789fa4e81f4d7ad9a4435d022d6d7ec5322bce1e8f40
+    residual_transformer/config.py:
+      location: /Users/shikaijin/Desktop/Game/project-iterative/residual_transformer/config.py
+      sha256: db38cd1912ebbf6905dc01e32a3f0ab4008640f804a31a1e5821463f072f284a
+    results/residual-shrinkage/experiment-05-20261225/experiment_config.yaml:
+      location: /Users/shikaijin/Desktop/Game/project-iterative/results/residual-shrinkage/experiment-05-20261225/experiment_config.yaml
+      sha256: bf3ff7622cca7d681ad326889925a49f54a26c2abc09434df5b0b69f0015caa2
+    results/residual-shrinkage/experiment-05-20261225/block_metrics.csv:
+      location: /Users/shikaijin/Desktop/Game/project-iterative/results/residual-shrinkage/experiment-05-20261225/block_metrics.csv
+      sha256: 612771150260bd61c0ef8da4102daec883b3592fc8da6fab8556d18536904314
+    results/residual-shrinkage/experiment-05-20261225/analysis_zh.md:
+      location: /Users/shikaijin/Desktop/Game/project-iterative/results/residual-shrinkage/experiment-05-20261225/analysis_zh.md
+      sha256: c059356c2efa0432958bae895e575c71fafe253b802fd93f40bb26940c6c3c69
+historical_A:
+  group: A
+  source_group: D
+  block: 30
+  source: /Users/shikaijin/Desktop/Game/project-iterative/results/residual-shrinkage/experiment-05-20261225/block_metrics.csv
+  candidate_solver_seconds: 7746.63792621193
+  train_mse_e0: 0.6011587658936792
+  train_correct: 517490
+  train_tokens: 1003853
+  train_accuracy: 0.5155037639973183
+  val_mse_e0: 0.6658040640265191
+  val_correct: 25947
+  val_tokens: 55769
+  val_accuracy: 0.4652584769316287
+epoch_order_sha256:
+- 159d5f3fcfd9b94c2579c3f37013ef601eb2c6adf4a8daa1c91ffc92b6488245
+- d602eaced47d0e2b1a967fc45955764defbf7de1163d53c39e88968cb71fbc68
+- cc652fbc63727495cc418aebf75a7dfd604cd16391fab30406d8395524bdfc22
+- bf8c1794f4dfd3d6e3bdfd3443a636d3d36027d2d95f19015fa2fb9ff9560522
+- 32d906d3b7bdc2c90827619aa142ada02fb1c78644d38ac8ed20e5db4afe8685
+- 7aeebb9fb2e22f7b6bfeb5cbad892f4ab397786291cfeda9c4fd7d7163ac0f57
+- aa58870e09ec3575077cc70fc8e847861802c6475225484bfbfb10260570bf87
+- 4ee78d40799527974d26b2647da1f901bdf517fbd53b8514e9d73e7498d7af36
+- dd32c63853861c0ac84cf42aa34cc0dca467fda7e9995501a8c280c50ef3137c
+- 102f911ff187621e704a9e901fae2818603d04cd595665acf3de188c9df7c932
+- 7388645215a7b2565833f6178c976724555b074b1997720859e12e53b4abf12c
+- 49c1a03b45236e7ebb2bb00438b2df0d3a75720a4346e1a6d557a02f7b33327d
+- f6155dd1ed5c57c5f8ffd4f9ccadf21752d35e7cb59270c511dae61288c16970
+- 750616da9c0a07e5b8640d84e00fbebe9d09eccfa9221794e004efe8daf6be00
+- 8fc8403ea749f6920e0a6e267f53d8660b3940e104ecdaa3d8f5a8e3d3cfc6b7
+- 928a1cc375efa71f853b427a335b11949b21bc81881800f437bb3d876b14c454
+- c76c20163aa9802b979deab26b2b189ee65fe7b079d0897e3f0c8c3d012fc276
+- 9e8732ca6fd2d9b85e499dcfcc469595eb4417cadce1b815c81a6578328310fc
+- 6933df1eb0a44c1e5e630e1cdd8264da542ad8a2125f7d947397e5a98204ac63
+- 73cc7fa5e719f27525739353a05228cfe3b94600e732eb57a325786737916e4c
+- d66fda1a823217fe95419e7871a26f401a37a86656e9d80eac4c382449891f71
+- a3fff58bc6765be976fadaced2e0154619637af0dcd2948fff7628977fd5a717
+- 33da0bda31c283d64d46b6b09f986ee61cf05b73674d787016b6fe4ed1dfd2c0
+- c58d1e757f7572e751fe23f841e36730077f0b5182f991b411653ab3028bfcd7
+- 72fbfe983d885318664aaee42da70aa5276bc80c9504f0e0e309b6bf9512ca3e
+- 97f7b2f2919a52afdd0cae9efcc81a8dd1ea63ec460a40e224779a16299db81b
+- ce088816a39365bf620923923bb1243c6798846dfefa2322c90f9cc433a1d986
+- 02244988ac9c2fb1a61196dcf66e79200c97b53e57be663cb52894307b6c01bb
+- 32a8ac8fe744ccb02a6ae758e9845d30b7330a580fd0dc35745ff7d33c94881c
+- db2e03c79024a97deece991e245f12ed077427de26425288b5aa3958b96613f9
+resume_sha256: 5424cd62ca1c87d7a097219b299971b4bc9f8468439931c5bc99fc2d7dd975a5

@@ -1,0 +1,64 @@
+2026-12-25 22:55:29 PST B step 0 full static train and validation evaluation
+2026-12-25 22:55:37 PST B step 0 train=2.4401% val=2.7901%
+2026-12-25 22:55:37 PST B epoch 01 step 1/7380 lr=1e-06 pre_clip_grad=6.20897 36,733.9 tok/s recent 36,733.9 tok/s cumulative
+2026-12-25 22:56:03 PST B epoch 01/30 committed step 246 train_online=25.6986% val=35.2723% val_correct=19671 val_ce=3.006089 clip_fraction=61.79%
+2026-12-25 22:56:03 PST B epoch 02 step 250/7380 lr=0.00025 pre_clip_grad=1.65947 38,709.3 tok/s recent 39,636.2 tok/s cumulative
+2026-12-25 22:56:09 PST B epoch 02 step 300/7380 lr=0.0003 pre_clip_grad=2.07925 39,899.2 tok/s recent 39,680.0 tok/s cumulative
+2026-12-25 22:56:29 PST B epoch 02/30 committed step 492 train_online=40.6619% val=42.5380% val_correct=23723 val_ce=2.707249 clip_fraction=100.00%
+2026-12-25 22:56:30 PST B epoch 03 step 500/7380 lr=0.00029946873 pre_clip_grad=1.3899 39,613.0 tok/s recent 39,641.3 tok/s cumulative
+2026-12-25 22:56:55 PST B epoch 03/30 committed step 738 train_online=47.2657% val=45.8893% val_correct=25592 val_ce=2.581725 clip_fraction=97.97%
+2026-12-25 22:56:57 PST B epoch 04 step 750/7380 lr=0.00029731763 pre_clip_grad=1.04946 39,283.1 tok/s recent 39,748.1 tok/s cumulative
+2026-12-25 22:57:21 PST B epoch 04/30 committed step 984 train_online=50.8573% val=48.5843% val_correct=27095 val_ce=2.471899 clip_fraction=72.36%
+2026-12-25 22:57:23 PST B epoch 05 step 1000/7380 lr=0.00029353991 pre_clip_grad=0.961385 39,412.8 tok/s recent 39,868.3 tok/s cumulative
+2026-12-25 22:57:47 PST B epoch 05/30 committed step 1230 train_online=52.9416% val=50.0403% val_correct=27907 val_ce=2.400408 clip_fraction=19.11%
+2026-12-25 22:57:49 PST B epoch 06 step 1250/7380 lr=0.00028818201 pre_clip_grad=0.861487 39,395.4 tok/s recent 39,838.0 tok/s cumulative
+2026-12-25 22:58:13 PST B epoch 06/30 committed step 1476 train_online=54.3703% val=51.6326% val_correct=28795 val_ce=2.331502 clip_fraction=2.03%
+2026-12-25 22:58:16 PST B epoch 07 step 1500/7380 lr=0.0002813098 pre_clip_grad=0.809803 39,068.7 tok/s recent 39,804.0 tok/s cumulative
+2026-12-25 22:58:39 PST B epoch 07/30 committed step 1722 train_online=55.4722% val=51.9070% val_correct=28948 val_ce=2.299880 clip_fraction=0.41%
+2026-12-25 22:58:42 PST B epoch 08 step 1750/7380 lr=0.00027300776 pre_clip_grad=0.776333 39,021.8 tok/s recent 39,749.7 tok/s cumulative
+2026-12-25 22:59:05 PST B epoch 08/30 committed step 1968 train_online=56.2952% val=53.0456% val_correct=29583 val_ce=2.261460 clip_fraction=0.41%
+2026-12-25 22:59:09 PST B epoch 09 step 2000/7380 lr=0.00026337795 pre_clip_grad=0.829887 39,565.4 tok/s recent 39,748.5 tok/s cumulative
+2026-12-25 22:59:31 PST B epoch 09/30 committed step 2214 train_online=57.0873% val=53.5172% val_correct=29846 val_ce=2.242548 clip_fraction=0.41%
+2026-12-25 22:59:35 PST B epoch 10 step 2250/7380 lr=0.00025253876 pre_clip_grad=0.82315 39,657.0 tok/s recent 39,737.2 tok/s cumulative
+2026-12-25 22:59:57 PST B epoch 10/30 committed step 2460 train_online=57.7277% val=53.8991% val_correct=30059 val_ce=2.220469 clip_fraction=0.41%
+2026-12-25 23:00:01 PST B epoch 11 step 2500/7380 lr=0.00024062342 pre_clip_grad=0.775439 39,765.9 tok/s recent 39,738.7 tok/s cumulative
+2026-12-25 23:00:23 PST B epoch 11/30 committed step 2706 train_online=58.3280% val=54.1519% val_correct=30200 val_ce=2.221443 clip_fraction=0.41%
+2026-12-25 23:00:28 PST B epoch 12 step 2750/7380 lr=0.00022777843 pre_clip_grad=0.769605 39,284.4 tok/s recent 39,726.1 tok/s cumulative
+2026-12-25 23:00:49 PST B epoch 12/30 committed step 2952 train_online=58.9562% val=54.3331% val_correct=30301 val_ce=2.207218 clip_fraction=0.41%
+2026-12-25 23:00:54 PST B epoch 13 step 3000/7380 lr=0.00021416168 pre_clip_grad=0.741105 39,691.6 tok/s recent 39,708.7 tok/s cumulative
+2026-12-25 23:01:15 PST B epoch 13/30 committed step 3198 train_online=59.5817% val=54.5285% val_correct=30410 val_ce=2.212246 clip_fraction=0.41%
+2026-12-25 23:01:21 PST B epoch 14 step 3250/7380 lr=0.00019994057 pre_clip_grad=0.815913 39,190.9 tok/s recent 39,692.0 tok/s cumulative
+2026-12-25 23:01:42 PST B epoch 14/30 committed step 3444 train_online=60.1795% val=54.7491% val_correct=30533 val_ce=2.195952 clip_fraction=0.41%
+2026-12-25 23:01:48 PST B epoch 15 step 3500/7380 lr=0.00018528993 pre_clip_grad=0.897375 39,851.1 tok/s recent 39,691.9 tok/s cumulative
+2026-12-25 23:02:08 PST B epoch 15/30 committed step 3690 train_online=60.7683% val=54.7760% val_correct=30548 val_ce=2.211009 clip_fraction=0.41%
+2026-12-25 23:02:14 PST B epoch 16 step 3750/7380 lr=0.00017038986 pre_clip_grad=0.81028 39,436.4 tok/s recent 39,678.1 tok/s cumulative
+2026-12-25 23:02:34 PST B epoch 16/30 committed step 3936 train_online=61.4240% val=54.5518% val_correct=30423 val_ce=2.230166 clip_fraction=0.41%
+2026-12-25 23:02:41 PST B epoch 17 step 4000/7380 lr=0.00015542353 pre_clip_grad=0.964069 39,558.5 tok/s recent 39,658.0 tok/s cumulative
+2026-12-25 23:03:00 PST B epoch 17/30 committed step 4182 train_online=62.0274% val=54.6164% val_correct=30459 val_ce=2.229895 clip_fraction=2.03%
+2026-12-25 23:03:07 PST B epoch 18 step 4250/7380 lr=0.00014057493 pre_clip_grad=0.925666 40,034.2 tok/s recent 39,661.5 tok/s cumulative
+2026-12-25 23:03:26 PST B epoch 18/30 committed step 4428 train_online=62.6861% val=54.3797% val_correct=30327 val_ce=2.242845 clip_fraction=7.32%
+2026-12-25 23:03:34 PST B epoch 19 step 4500/7380 lr=0.00012602659 pre_clip_grad=0.985523 40,082.6 tok/s recent 39,666.3 tok/s cumulative
+2026-12-25 23:03:52 PST B epoch 19/30 committed step 4674 train_online=63.3207% val=54.3779% val_correct=30326 val_ce=2.258874 clip_fraction=41.87%
+2026-12-25 23:04:00 PST B epoch 20 step 4750/7380 lr=0.00011195736 pre_clip_grad=1.07064 39,789.0 tok/s recent 39,664.6 tok/s cumulative
+2026-12-25 23:04:18 PST B epoch 20/30 committed step 4920 train_online=63.9673% val=54.0982% val_correct=30170 val_ce=2.280621 clip_fraction=80.49%
+2026-12-25 23:04:27 PST B epoch 21 step 5000/7380 lr=9.8540199e-05 pre_clip_grad=1.09112 39,354.0 tok/s recent 39,654.9 tok/s cumulative
+2026-12-25 23:04:44 PST B epoch 21/30 committed step 5166 train_online=64.6213% val=53.9798% val_correct=30104 val_ce=2.301195 clip_fraction=97.15%
+2026-12-25 23:04:53 PST B epoch 22 step 5250/7380 lr=8.5940048e-05 pre_clip_grad=1.11552 39,783.2 tok/s recent 39,658.4 tok/s cumulative
+2026-12-25 23:05:10 PST B epoch 22/30 committed step 5412 train_online=65.2210% val=53.8382% val_correct=30025 val_ce=2.322867 clip_fraction=100.00%
+2026-12-25 23:05:19 PST B epoch 23 step 5500/7380 lr=7.4311804e-05 pre_clip_grad=1.21408 39,486.4 tok/s recent 39,658.0 tok/s cumulative
+2026-12-25 23:05:36 PST B epoch 23/30 committed step 5658 train_online=65.7787% val=53.5979% val_correct=29891 val_ce=2.348911 clip_fraction=100.00%
+2026-12-25 23:05:46 PST B epoch 24 step 5750/7380 lr=6.3798415e-05 pre_clip_grad=1.22601 39,803.6 tok/s recent 39,671.1 tok/s cumulative
+2026-12-25 23:06:02 PST B epoch 24/30 committed step 5904 train_online=66.3334% val=53.4168% val_correct=29790 val_ce=2.366774 clip_fraction=100.00%
+2026-12-25 23:06:12 PST B epoch 25 step 6000/7380 lr=5.4529125e-05 pre_clip_grad=1.24966 39,799.5 tok/s recent 39,672.8 tok/s cumulative
+2026-12-25 23:06:28 PST B epoch 25/30 committed step 6150 train_online=66.8026% val=53.3845% val_correct=29772 val_ce=2.377744 clip_fraction=100.00%
+2026-12-25 23:06:39 PST B epoch 26 step 6250/7380 lr=4.6617885e-05 pre_clip_grad=1.19932 39,596.5 tok/s recent 39,674.6 tok/s cumulative
+2026-12-25 23:06:54 PST B epoch 26/30 committed step 6396 train_online=67.2668% val=53.3020% val_correct=29726 val_ce=2.406129 clip_fraction=100.00%
+2026-12-25 23:07:05 PST B epoch 27 step 6500/7380 lr=4.016195e-05 pre_clip_grad=1.25974 39,115.3 tok/s recent 39,657.9 tok/s cumulative
+2026-12-25 23:07:20 PST B epoch 27/30 committed step 6642 train_online=67.6646% val=53.1281% val_correct=29629 val_ce=2.430889 clip_fraction=100.00%
+2026-12-25 23:07:32 PST B epoch 28 step 6750/7380 lr=3.5240684e-05 pre_clip_grad=1.27709 39,807.6 tok/s recent 39,658.9 tok/s cumulative
+2026-12-25 23:07:46 PST B epoch 28/30 committed step 6888 train_online=67.9849% val=53.0330% val_correct=29576 val_ce=2.440475 clip_fraction=100.00%
+2026-12-25 23:07:58 PST B epoch 29 step 7000/7380 lr=3.1914586e-05 pre_clip_grad=1.33389 39,564.8 tok/s recent 39,660.2 tok/s cumulative
+2026-12-25 23:08:13 PST B epoch 29/30 committed step 7134 train_online=68.2930% val=53.0062% val_correct=29561 val_ce=2.454235 clip_fraction=100.00%
+2026-12-25 23:08:25 PST B epoch 30 step 7250/7380 lr=3.0224545e-05 pre_clip_grad=1.41299 39,296.3 tok/s recent 39,645.9 tok/s cumulative
+2026-12-25 23:08:39 PST B epoch 30/30 committed step 7380 train_online=68.5182% val=52.8412% val_correct=29469 val_ce=2.468454 clip_fraction=100.00%
+2026-12-25 23:08:54 PST B complete, final val=52.8412%, best epoch 15 val=54.7760%
