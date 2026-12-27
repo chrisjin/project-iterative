@@ -1,0 +1,20 @@
+{
+  "direction": {
+    "train_direction_similarity": 0.24372040785789809,
+    "val_direction_similarity": 0.24469503692775932
+  },
+  "combination": {
+    "a_ls": 0.9079122349081039,
+    "b_adamw": 0.6804252799326476,
+    "effective_rank": 2,
+    "condition_number": 3.3200480279866684,
+    "train_combined_rho": 0.0008544805574823946,
+    "train_ls_train_scaled_rho": 0.0007453642947896196,
+    "train_adamw_train_scaled_rho": 0.00028172890850384255,
+    "train_extra_rho": 0.00010911626269277501,
+    "val_combined_rho": -0.0002624172385394816,
+    "val_ls_train_scaled_rho": -0.00016101552679423245,
+    "val_adamw_train_scaled_rho": -0.00018142244245338183,
+    "val_extra_rho": -0.00010140171174524915
+  }
+}

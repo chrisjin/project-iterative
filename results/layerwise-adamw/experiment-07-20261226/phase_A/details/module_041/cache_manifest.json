@@ -1,0 +1,18 @@
+{
+  "name": "block_20_mlp",
+  "module_index": 41,
+  "block_index": 20,
+  "module_type": "mlp",
+  "experiment_phase": "A",
+  "input_sha256": [
+    {
+      "z": "7a2036e19316cc78e3b8602a3ae781892224c926256d9f55d7d8fd7531cb17da",
+      "r": "e13b6619abd39d22f8157c53e1fe7df514ec7582dfc51e0fe7ba25b1b6ead158"
+    },
+    {
+      "z": "3533afa437d0b6079c5e5749ed33ce78cb0b899f84a80192dd4e5dfb8ad87d49",
+      "r": "406a88700eb468308713db9265378efacd09a79dec515f325fa39a4f41242da6"
+    }
+  ],
+  "initial_sha256": "1742d97553796032587e8061527ee442e7e7779d1b9c5673aed08520c985ec03"
+}

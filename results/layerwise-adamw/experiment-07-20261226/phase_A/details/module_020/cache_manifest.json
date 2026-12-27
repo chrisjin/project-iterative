@@ -1,0 +1,18 @@
+{
+  "name": "block_10_attention",
+  "module_index": 20,
+  "block_index": 10,
+  "module_type": "attention",
+  "experiment_phase": "A",
+  "input_sha256": [
+    {
+      "z": "64c8d41196bae2cb3547fbd207a7a55407a7db51dc37c7aba38087ae032c2088",
+      "r": "cca519757261164c92fb69e2bcee2852c1cff34b9eeeb75d0ed97005ff36c1aa"
+    },
+    {
+      "z": "ddaed45fd680bb33c660c82182f98e098138bcad1976ebcea1a499efd3105771",
+      "r": "6c47fc9c71521ce5e86f8f66b10745a049a6cc1384e4ab0c904380a956e3af66"
+    }
+  ],
+  "initial_sha256": "7d52ef215080a6ea7dd362e1966a935a54b339a586cc593f4bd9183856df21f3"
+}

@@ -1,0 +1,12 @@
+{
+  "reloaded_predictions_identical": true,
+  "prefix_predictions_match": true,
+  "weights_sha256": "bb48cfbf73cea3165487b5a7aab3818a6795cc239b6c531d9c7266c53051fa4c",
+  "solver_seconds_effective": 1087.6964565989329,
+  "solver_seconds_actual": 515.1379017917207,
+  "actual_optimizer_steps": 214020,
+  "effective_optimizer_steps": 450180,
+  "diagnostic_seconds": 933.5470194115769,
+  "checkpoint_seconds": 18.03539330291096,
+  "wall_seconds_this_invocation": 1000.2506766659208
+}

@@ -1,0 +1,189 @@
+schema: 1
+reference_commit: a4571cf0ade3a84ab1828d022f15ae8909cf0989
+runtime:
+  device: mps
+  float32: true
+  hardware: Apple M3 Pro
+  platform: macOS-14.4-arm64-arm-64bit-Mach-O
+  torch: 2.14.1
+  numpy: 2.5.5
+  deterministic_algorithms: false
+  cudnn_deterministic: false
+  matmul_float32_precision: highest
+  torch_cpu_threads: 4
+  mps_fallback: null
+  mps_fast_math: null
+data:
+  path: data/tiny_shakespeare.txt
+  sha256: 86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed
+  bytes: 1115394
+  encoding: UTF-8 strict
+  line_endings: LF
+  lf_count: 40000
+  characters: 1115394
+  train_characters: 1003854
+  val_characters: 55770
+  split_sha256: 5255561481862fdc8dbc8e2a3dc897f6ebd2313be96c51dfa74bb788e28010a4
+  include_test: false
+  tokenizer_characters: "\n !$&',-.3:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  vocabulary: 66
+  train_targets: 1003853
+  val_targets: 55769
+  train_full_windows: 15685
+  val_full_windows: 871
+  train_tail_targets: 13
+  val_tail_targets: 25
+  train_target_sha256: 415750c950fd7f97ecbad8acb102fc248bd177f8a8e6cd30e84ff50da284c306
+  val_target_sha256: 571c8d39d95ceb5f95611289bb91930a4fa9c4356c64fa7d58814e0157030f2f
+models:
+  A:
+    status: verified
+    path: runs/residual-shrinkage/experiment-05-20261225/group_D/model.pt
+    sha256: 4d1e02487746d9d5a8633f27fa6a02bc4e4019a16e1843c0e78a27f12fdc9648
+    epoch: null
+    weights_sha256: 6406e935509c7308cab916f4268e125df550f108af15424170391ff605ec37f8
+  D_best:
+    status: verified
+    path: results/objective-ablation/experiment-06-20261225/group_B/best.pt
+    sha256: bca0ce6999c68be311590d192aa6b181278ceed093bf567423b04869652b92e1
+    epoch: 15
+    weights_sha256: bd7b13ae355df1ac96dd4e9d402f73263f9d7da0888b0d623925bc351f4d2ca8
+  D_last:
+    status: verified
+    path: results/objective-ablation/experiment-06-20261225/group_B/last.pt
+    sha256: a38cb7c06421ec93c492d401e39ff524570a4dd716ee890e9def4ff6c916d2f2
+    epoch: 30
+    weights_sha256: 40741e16860857d5f1b4d0d679e6e7ce23fbd09ccb2a0ca07801b436cde2b712
+architecture:
+  seed: 42
+  dataset: tiny_shakespeare
+  tokenizer: character
+  train_tokens: 32768
+  val_tokens: 4096
+  full_corpus: true
+  context_length: 64
+  micro_batch_size: 64
+  hidden_dim: 64
+  num_heads: 4
+  mlp_dim: 256
+  initial_mlp: true
+  num_transformer_blocks: 30
+  rope_base: 10000
+  rmsnorm_eps: 1.0e-06
+  alternating_iterations: 2
+  module_iterations: null
+  test_fraction: 0.05
+  save_module_checkpoints: false
+  ridge_lambda: 0.001
+  gn_damping: 0.01
+  gn_max_attempts: 3
+  gn_line_search_steps: 8
+  cg_max_iter: 20
+  cg_relative_tolerance: 0.0001
+  dtype: float32
+  device: mps
+  cache_operators: true
+  state_cache: cpu
+  cg_log_every: 5
+  cpu_threads: 4
+ls_config:
+  seed: 42
+  dataset: tiny_shakespeare
+  tokenizer: character
+  train_tokens: 32768
+  val_tokens: 4096
+  full_corpus: true
+  context_length: 64
+  micro_batch_size: 64
+  hidden_dim: 64
+  num_heads: 4
+  mlp_dim: 256
+  initial_mlp: true
+  num_transformer_blocks: 30
+  rope_base: 10000
+  rmsnorm_eps: 1.0e-06
+  alternating_iterations: 1
+  module_iterations: null
+  test_fraction: 0.05
+  save_module_checkpoints: false
+  ridge_lambda: 1.0e-05
+  gn_damping: 0.01
+  gn_max_attempts: 3
+  gn_line_search_steps: 8
+  cg_max_iter: 20
+  cg_relative_tolerance: 0.0001
+  dtype: float32
+  device: mps
+  cache_operators: true
+  state_cache: cpu
+  cg_log_every: 5
+  cpu_threads: 4
+ls_rounds: 50
+adamw_budget:
+  epochs: 30
+  batch: 64
+  warmup: 300
+  peak_lr: 0.0003
+  end_lr: 3.0e-05
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-08
+  decay: 0.01
+  clip: 1.0
+  shuffle_seed: 42
+  checkpoint_steps: 250
+stage_a_blocks:
+- 3
+- 10
+- 15
+- 20
+- 30
+shared_prefix_modules: 31
+shared_candidate_module: 32
+late_multipliers_group_B:
+  attention: 0.25
+  mlp: 0.5
+multipliers_group_C: 1.0
+smoke_windows: null
+train_static_every_epoch: full
+val_static_every_epoch: full
+ls_normalization: legacy objective SSE/(2*valid tokens)
+shuffle_sha256:
+- 159d5f3fcfd9b94c2579c3f37013ef601eb2c6adf4a8daa1c91ffc92b6488245
+- d602eaced47d0e2b1a967fc45955764defbf7de1163d53c39e88968cb71fbc68
+- cc652fbc63727495cc418aebf75a7dfd604cd16391fab30406d8395524bdfc22
+- bf8c1794f4dfd3d6e3bdfd3443a636d3d36027d2d95f19015fa2fb9ff9560522
+- 32d906d3b7bdc2c90827619aa142ada02fb1c78644d38ac8ed20e5db4afe8685
+- 7aeebb9fb2e22f7b6bfeb5cbad892f4ab397786291cfeda9c4fd7d7163ac0f57
+- aa58870e09ec3575077cc70fc8e847861802c6475225484bfbfb10260570bf87
+- 4ee78d40799527974d26b2647da1f901bdf517fbd53b8514e9d73e7498d7af36
+- dd32c63853861c0ac84cf42aa34cc0dca467fda7e9995501a8c280c50ef3137c
+- 102f911ff187621e704a9e901fae2818603d04cd595665acf3de188c9df7c932
+- 7388645215a7b2565833f6178c976724555b074b1997720859e12e53b4abf12c
+- 49c1a03b45236e7ebb2bb00438b2df0d3a75720a4346e1a6d557a02f7b33327d
+- f6155dd1ed5c57c5f8ffd4f9ccadf21752d35e7cb59270c511dae61288c16970
+- 750616da9c0a07e5b8640d84e00fbebe9d09eccfa9221794e004efe8daf6be00
+- 8fc8403ea749f6920e0a6e267f53d8660b3940e104ecdaa3d8f5a8e3d3cfc6b7
+- 928a1cc375efa71f853b427a335b11949b21bc81881800f437bb3d876b14c454
+- c76c20163aa9802b979deab26b2b189ee65fe7b079d0897e3f0c8c3d012fc276
+- 9e8732ca6fd2d9b85e499dcfcc469595eb4417cadce1b815c81a6578328310fc
+- 6933df1eb0a44c1e5e630e1cdd8264da542ad8a2125f7d947397e5a98204ac63
+- 73cc7fa5e719f27525739353a05228cfe3b94600e732eb57a325786737916e4c
+- d66fda1a823217fe95419e7871a26f401a37a86656e9d80eac4c382449891f71
+- a3fff58bc6765be976fadaced2e0154619637af0dcd2948fff7628977fd5a717
+- 33da0bda31c283d64d46b6b09f986ee61cf05b73674d787016b6fe4ed1dfd2c0
+- c58d1e757f7572e751fe23f841e36730077f0b5182f991b411653ab3028bfcd7
+- 72fbfe983d885318664aaee42da70aa5276bc80c9504f0e0e309b6bf9512ca3e
+- 97f7b2f2919a52afdd0cae9efcc81a8dd1ea63ec460a40e224779a16299db81b
+- ce088816a39365bf620923923bb1243c6798846dfefa2322c90f9cc433a1d986
+- 02244988ac9c2fb1a61196dcf66e79200c97b53e57be663cb52894307b6c01bb
+- 32a8ac8fe744ccb02a6ae758e9845d30b7330a580fd0dc35745ff7d33c94881c
+- db2e03c79024a97deece991e245f12ed077427de26425288b5aa3958b96613f9
+embedding_sha256: 898c85d4f0f3bc588dd11aa981f6a25c2d2da7f2a03ef661ce7e2e3ef81aec80
+source_sha256:
+  experiments/layerwise_adamw.py: a78de3a73b1fbcbbdf7a9578cf611a60e11660f702823cecddd9daf8e7267902
+  experiments/layerwise_adamw_diagnostics.py: f9f1021357f9098c3dd4eab70095da931025d34fb8d6dda84a6542d6e5f98109
+  experiments/layerwise_adamw_fit.py: 5377c8a8355e17fa46e87ae726c7829a8da66eaa2d006a96eee67ab4db073512
+  experiments/layerwise_adamw_report.py: 54b0afc8dcda714b41f846b99b9b3afc461faabb59969d76825d2d9d19268fe8
+  residual_transformer/fit.py: 5f057d8c4b0fdd8b679e883375c0a33f4d7018816a08e144f3905103f47a4726
+  residual_transformer/solvers/least_squares.py: fbff4d8ef243f789602d1791313ead16fb679038e1457c9e8f9ccaa5e016d241

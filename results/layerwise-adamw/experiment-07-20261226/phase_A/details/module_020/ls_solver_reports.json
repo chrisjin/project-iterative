@@ -1,0 +1,2102 @@
+[
+  {
+    "cycle": 1,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.965594221407798,
+        "after": 19.965438553597725,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 6,
+            "relative_residual": 3.245110836768611e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 1.0094679774775708,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0003553995047695935
+      ]
+    ]
+  },
+  {
+    "cycle": 2,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.96479361811825,
+        "after": 19.964548540574476,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 7,
+            "relative_residual": 2.7938296121882443e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 1.15562112544907,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00032103777630254626
+      ]
+    ]
+  },
+  {
+    "cycle": 3,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.964034521091545,
+        "after": 19.96370815958725,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 7,
+            "relative_residual": 6.186430492003132e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.7920861574790392,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00023160518321674317
+      ]
+    ]
+  },
+  {
+    "cycle": 4,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.963299733253912,
+        "after": 19.962883891863633,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 8,
+            "relative_residual": 2.3974414871632194e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.7497512624299858,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00016630187747068703
+      ]
+    ]
+  },
+  {
+    "cycle": 5,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.962561135405966,
+        "after": 19.962075906280266,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 7,
+            "relative_residual": 9.378985605530509e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.7815366358978438,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0001350794336758554
+      ]
+    ]
+  },
+  {
+    "cycle": 6,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.961800965626605,
+        "after": 19.961238263923992,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 8,
+            "relative_residual": 7.669718193308939e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.4835500356880538,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010586396092548966
+      ]
+    ]
+  },
+  {
+    "cycle": 7,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.96101313128347,
+        "after": 19.96036315720552,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 9,
+            "relative_residual": 5.716219626992785e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3978224348937919,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010147737339138985
+      ]
+    ]
+  },
+  {
+    "cycle": 8,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.960151970982622,
+        "after": 19.959428645083314,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 9,
+            "relative_residual": 8.774067072989964e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3214216011922524,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -9.724516712594777e-05
+      ]
+    ]
+  },
+  {
+    "cycle": 9,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.959215466460545,
+        "after": 19.9584268284535,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 10,
+            "relative_residual": 6.174998183865868e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.42805241878241185,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010239573020953685
+      ]
+    ]
+  },
+  {
+    "cycle": 10,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.958217634401596,
+        "after": 19.95740340494964,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 11,
+            "relative_residual": 3.748897225252743e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3496057502504875,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010712673974921927
+      ]
+    ]
+  },
+  {
+    "cycle": 11,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.957170303091104,
+        "after": 19.956340378962274,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 11,
+            "relative_residual": 6.674777775203234e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.37639683368766497,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011048187298001722
+      ]
+    ]
+  },
+  {
+    "cycle": 12,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.95612720033951,
+        "after": 19.955275553827597,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 11,
+            "relative_residual": 9.646019479011247e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3335706040980771,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0001068076235242188
+      ]
+    ]
+  },
+  {
+    "cycle": 13,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.955052413510654,
+        "after": 19.954220878756853,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 12,
+            "relative_residual": 4.955577752110417e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.30484494035838494,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011400674702599645
+      ]
+    ]
+  },
+  {
+    "cycle": 14,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.95400570781051,
+        "after": 19.953162347746844,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 12,
+            "relative_residual": 8.990219199227257e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.2663177070840961,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010330375516787171
+      ]
+    ]
+  },
+  {
+    "cycle": 15,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.952959130741963,
+        "after": 19.95212390720893,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 13,
+            "relative_residual": 4.9055643538897726e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.2873479407633958,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011217243445571512
+      ]
+    ]
+  },
+  {
+    "cycle": 16,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.951916705556894,
+        "after": 19.951067655921783,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 13,
+            "relative_residual": 8.186456712431532e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.23985225406350216,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010504285455681384
+      ]
+    ]
+  },
+  {
+    "cycle": 17,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.950884362152678,
+        "after": 19.950019636227534,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 14,
+            "relative_residual": 5.4870071507362106e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3028375604951585,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011152568185934797
+      ]
+    ]
+  },
+  {
+    "cycle": 18,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.949818411546232,
+        "after": 19.948961861214226,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 14,
+            "relative_residual": 6.080175853828761e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3304320242118622,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0001068335841409862
+      ]
+    ]
+  },
+  {
+    "cycle": 19,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.94877059815081,
+        "after": 19.94789842569747,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 15,
+            "relative_residual": 7.955588168907547e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.29183927314617936,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011203595931874588
+      ]
+    ]
+  },
+  {
+    "cycle": 20,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.947719116651815,
+        "after": 19.946849183638136,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 16,
+            "relative_residual": 4.02953675046553e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.2315787639663034,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010038273467216641
+      ]
+    ]
+  },
+  {
+    "cycle": 21,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.946653935927568,
+        "after": 19.945772401145284,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 16,
+            "relative_residual": 5.24686766239881e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.28806582115304796,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011414436448831111
+      ]
+    ]
+  },
+  {
+    "cycle": 22,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.945593092099624,
+        "after": 19.944701871120596,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 16,
+            "relative_residual": 7.099222529603832e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.32118602783988703,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010305222531314939
+      ]
+    ]
+  },
+  {
+    "cycle": 23,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.944510607980884,
+        "after": 19.943617699167415,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 17,
+            "relative_residual": 5.723622711220842e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3214962755898225,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010217707313131541
+      ]
+    ]
+  },
+  {
+    "cycle": 24,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.94344635926348,
+        "after": 19.942535850424655,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 17,
+            "relative_residual": 6.975749624538097e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.228428967926442,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0001044643868226558
+      ]
+    ]
+  },
+  {
+    "cycle": 25,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.942342594961367,
+        "after": 19.941386584488125,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 17,
+            "relative_residual": 9.53494998483814e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.35241160404215277,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010580950765870512
+      ]
+    ]
+  },
+  {
+    "cycle": 26,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.941199306071862,
+        "after": 19.94020784484601,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 18,
+            "relative_residual": 8.421024050923234e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.21054951699627306,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010799439041875303
+      ]
+    ]
+  },
+  {
+    "cycle": 27,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.940012597211734,
+        "after": 19.939015461520643,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 19,
+            "relative_residual": 9.772822125716894e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.36468292427043414,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00012254591274540871
+      ]
+    ]
+  },
+  {
+    "cycle": 28,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.938818221486493,
+        "after": 19.937849282127974,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 19,
+            "relative_residual": 9.238648047823032e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.29073812546567823,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011258978338446468
+      ]
+    ]
+  },
+  {
+    "cycle": 29,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.937648057446673,
+        "after": 19.936687284068253,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 8.028067464213115e-05,
+            "status": "converged",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.34714794127104204,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00012428055924829096
+      ]
+    ]
+  },
+  {
+    "cycle": 30,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.936486059386947,
+        "after": 19.935553384227084,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.00015846992433803662,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.29608216482673977,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011435184569563717
+      ]
+    ]
+  },
+  {
+    "cycle": 31,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.935354151869358,
+        "after": 19.934407706759767,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.00022103736574101803,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.31782276429186845,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00012684674584306777
+      ]
+    ]
+  },
+  {
+    "cycle": 32,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.934200505031438,
+        "after": 19.933272208348075,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0005640713486061928,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.3656663261129993,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00012711979798041284
+      ]
+    ]
+  },
+  {
+    "cycle": 33,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.93305902972531,
+        "after": 19.932136797750715,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0006147280995935986,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.32634001514648564,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00012728941510431468
+      ]
+    ]
+  },
+  {
+    "cycle": 34,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.931929596022385,
+        "after": 19.931015489592106,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0008070957224345898,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.23565344856805645,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00013117326307110488
+      ]
+    ]
+  },
+  {
+    "cycle": 35,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.93082223412882,
+        "after": 19.92992012909483,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0007684999588688809,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.22638150339091997,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00012335149222053587
+      ]
+    ]
+  },
+  {
+    "cycle": 36,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.929714919842667,
+        "after": 19.92879709274228,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0011676276760052297,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.24610119170155287,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00012938947475049645
+      ]
+    ]
+  },
+  {
+    "cycle": 37,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.92858989101395,
+        "after": 19.927672177286365,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0015556095372269711,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.26784021174955014,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011994539090665057
+      ]
+    ]
+  },
+  {
+    "cycle": 38,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.927458998739894,
+        "after": 19.926529604889815,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0015719718683520239,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.25259817085271963,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0001299575378652662
+      ]
+    ]
+  },
+  {
+    "cycle": 39,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.92635029576786,
+        "after": 19.925446887192038,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.00325335864314088,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.17651999848337316,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011551185889402404
+      ]
+    ]
+  },
+  {
+    "cycle": 40,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.92526957039366,
+        "after": 19.92438828611742,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.002419940233541191,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.1893596390767543,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00011616981646511704
+      ]
+    ]
+  },
+  {
+    "cycle": 41,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.924218938613354,
+        "after": 19.923365610496347,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.003253975801327842,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.2829275723292994,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0001143801273428835
+      ]
+    ]
+  },
+  {
+    "cycle": 42,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.92321020925732,
+        "after": 19.922388964463785,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.004645391495605562,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.17055026687660033,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.0001061760849552229
+      ]
+    ]
+  },
+  {
+    "cycle": 43,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.922249501813376,
+        "after": 19.921458177807953,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.0034204901862921063,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.14362561831429707,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -0.00010239797120448202
+      ]
+    ]
+  },
+  {
+    "cycle": 44,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.921304768892504,
+        "after": 19.920541479781665,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.003296712845333855,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.16362515095671018,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -9.834553929977119e-05
+      ]
+    ]
+  },
+  {
+    "cycle": 45,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.92040400945483,
+        "after": 19.919654691251974,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.008745832368288482,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.17748546783100538,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -9.813088399823755e-05
+      ]
+    ]
+  },
+  {
+    "cycle": 46,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.919529174790313,
+        "after": 19.918823761024637,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.004475543575572876,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.16292389685973438,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -9.267067071050406e-05
+      ]
+    ]
+  },
+  {
+    "cycle": 47,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.918688283021385,
+        "after": 19.917992824693787,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.005749129583789856,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.16534521196768667,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -9.412836516276002e-05
+      ]
+    ]
+  },
+  {
+    "cycle": 48,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.917871292955574,
+        "after": 19.91721769051294,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.006222568308258872,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.15550831483795952,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -8.820586663205177e-05
+      ]
+    ]
+  },
+  {
+    "cycle": 49,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.917086197080547,
+        "after": 19.916456488177577,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.006948395034929606,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.15144171742688384,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -9.013742965180427e-05
+      ]
+    ]
+  },
+  {
+    "cycle": 50,
+    "gn": [
+      {
+        "accepted": true,
+        "before": 19.916328979468634,
+        "after": 19.915719176482714,
+        "attempts": [
+          {
+            "damping": 0.01,
+            "iterations": 20,
+            "relative_residual": 0.007649623455491132,
+            "status": "iteration_limit",
+            "initial_residual_norm": null,
+            "final_residual_norm": null,
+            "rhs_norm": null,
+            "recursive_relative_residual": null,
+            "diagnostics_seconds": 0.0,
+            "step_size": 1.0
+          }
+        ]
+      }
+    ],
+    "wv": [
+      {
+        "iterations": 20,
+        "relative_residual": 0.16950190876587204,
+        "status": "iteration_limit",
+        "initial_residual_norm": null,
+        "final_residual_norm": null,
+        "rhs_norm": null,
+        "recursive_relative_residual": null,
+        "diagnostics_seconds": 0.0
+      }
+    ],
+    "wv_updates": [
+      [
+        true,
+        -8.520740084350109e-05
+      ]
+    ]
+  }
+]
